@@ -8,8 +8,632 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&display=swap">
 	<style>
+		:root {
+			--paper: #fbf7ed;
+			--paper2: #fffdf8;
+			--paper3: #f1eadb;
+			--ink: #29251f;
+			--muted: #655d50;
+			--line: #d8cbb5;
+			--cheese: #efb82f;
+			--cheese-dark: #805400;
+			--tomato: #a93e2b;
+			--blue: #286a83;
+			--blue-light: #dceef2;
+			--green: #386b48;
+			--green-light: #e1efe2;
+			--mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		}
 
+		* {
+			box-sizing: border-box;
+		}
+
+		html {
+			scroll-behavior: smooth;
+		}
+
+		body {
+			margin: 0;
+			background: var(--paper);
+			color: var(--ink);
+			font:
+				17px/1.58 system-ui,
+				-apple-system,
+				"Segoe UI",
+				sans-serif;
+		}
+
+		[hidden] {
+			display: none !important;
+		}
+
+		main {
+			max-width: 820px;
+			margin: 0 auto;
+			padding: 0 20px 100px;
+		}
+
+		h1,
+		h2 {
+			font-family:
+				"Cherry Bomb One", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+			font-weight: 400;
+			line-height: 1.14;
+			letter-spacing: -0.02em;
+		}
+
+		h1 {
+			font-size: clamp(38px, 8vw, 66px);
+			margin: 0 0 16px;
+		}
+
+		h2 {
+			font-size: clamp(25px, 5vw, 36px);
+			margin: 0 0 10px;
+		}
+
+		h3 {
+			font-size: 19px;
+			margin: 16px 0 8px;
+		}
+
+		p {
+			margin: 0 0 13px;
+		}
+
+		.lede {
+			color: var(--muted);
+			font-size: 18px;
+		}
+
+		.muted {
+			color: var(--muted);
+		}
+
+		.eyebrow {
+			margin: 0 0 8px;
+			color: var(--tomato);
+			font: 800 12px/1.4 var(--mono);
+			letter-spacing: 0.13em;
+			text-transform: uppercase;
+		}
+
+		.section {
+			margin-top: 64px;
+			padding-top: 34px;
+			border-top: 2px dashed var(--line);
+			scroll-margin-top: 78px;
+		}
+
+		.card {
+			margin: 17px 0;
+			padding: 19px;
+			border: 2px solid var(--ink);
+			border-radius: 18px;
+			background: var(--paper2);
+			box-shadow: 5px 5px 0 var(--ink);
+		}
+
+		.card.tint {
+			background: #fff6d9;
+		}
+
+		.card.green {
+			background: var(--green-light);
+		}
+
+		.callout {
+			padding: 12px 14px;
+			border-left: 5px solid var(--cheese-dark);
+			border-radius: 8px;
+			background: #fff6d9;
+		}
+
+		.row {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px;
+			margin: 14px 0;
+		}
+
+		.grid3 {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+			gap: 14px;
+		}
+
+		.grid3 .card {
+			margin: 0;
+		}
+
+		button {
+			font: inherit;
+			font-weight: 700;
+			min-height: 44px;
+			padding: 10px 15px;
+			border: 2px solid var(--ink);
+			border-radius: 12px;
+			color: var(--ink);
+			background: var(--paper2);
+			cursor: pointer;
+			box-shadow: 0 3px 0 var(--ink);
+			transition:
+				transform 0.12s,
+				box-shadow 0.12s;
+		}
+
+		button:hover {
+			background: #fff;
+		}
+
+		button:active {
+			transform: translateY(3px);
+			box-shadow: none;
+		}
+
+		button:disabled {
+			opacity: 0.5;
+			cursor: not-allowed;
+		}
+
+		button.primary {
+			background: var(--cheese);
+		}
+
+		button.soft {
+			background: var(--paper3);
+		}
+
+		button.tab.on {
+			background: var(--blue-light);
+			border-color: var(--blue);
+		}
+
+		:focus-visible {
+			outline: 3px solid var(--blue);
+			outline-offset: 3px;
+		}
+
+		input[type="range"] {
+			width: 100%;
+			min-height: 42px;
+			accent-color: var(--tomato);
+			cursor: pointer;
+		}
+
+		#hud {
+			position: sticky;
+			top: 0;
+			z-index: 50;
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			padding: 8px 16px;
+			background: rgba(255, 253, 248, 0.96);
+			border-bottom: 2px solid var(--ink);
+			font: 700 12px var(--mono);
+			white-space: nowrap;
+		}
+
+		#hud .brand {
+			font: 700 21px system-ui;
+			color: #6f4a00;
+		}
+
+		.track {
+			flex: 1;
+			min-width: 30px;
+			height: 11px;
+			border: 1px solid var(--ink);
+			border-radius: 20px;
+			overflow: hidden;
+			background: var(--paper3);
+		}
+
+		#xpFill {
+			display: block;
+			width: 0;
+			height: 100%;
+			background: linear-gradient(90deg, #e8a81c, #ef7d31);
+			transition: width 0.35s;
+		}
+
+		#snd {
+			min-height: 34px;
+			padding: 2px 8px;
+			box-shadow: none;
+		}
+
+		@media (max-width: 520px) {
+			#lv,
+			#badgeCount {
+				display: none;
+			}
+		}
+
+		#toast {
+			position: fixed;
+			left: 50%;
+			bottom: 18px;
+			transform: translate(-50%, 40px);
+			opacity: 0;
+			background: var(--ink);
+			color: #fff;
+			padding: 10px 16px;
+			border-radius: 12px;
+			font-weight: 700;
+			transition: 0.25s;
+			z-index: 60;
+			max-width: 90%;
+		}
+
+		#toast.show {
+			transform: translate(-50%, 0);
+			opacity: 1;
+		}
+
+		/* ===== INTRO + HOOK ===== */
+		.osmap {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 8px;
+			font: 700 11px var(--mono);
+		}
+
+		.osmap span {
+			padding: 7px 10px;
+			border: 1px solid var(--line);
+			border-radius: 9px;
+			background: #fff;
+		}
+
+		.choices {
+			display: grid;
+			gap: 10px;
+			margin: 14px 0;
+		}
+
+		.choices button {
+			text-align: left;
+			min-height: 56px;
+			border-width: 2px;
+		}
+
+		.choices .tag {
+			display: block;
+			margin-top: 2px;
+			font: 800 12px var(--mono);
+			text-transform: uppercase;
+		}
+
+		.choices .picked {
+			outline: 4px solid var(--ink);
+			outline-offset: 2px;
+		}
+
+		.reveal {
+			margin-top: 14px;
+			padding: 14px 16px;
+			border: 3px dotted var(--tomato);
+			border-radius: 12px;
+			background: #fff8ef;
+		}
+
+		.strip {
+			padding: 12px;
+			margin: 12px 0;
+			border: 2px solid var(--ink);
+			border-radius: 12px;
+			background: #fff;
+			overflow-x: auto;
+		}
+
+		.strip b {
+			display: block;
+			margin-top: 6px;
+			font: 700 12px var(--mono);
+			color: var(--muted);
+		}
+
+		.strip pre {
+			margin: 4px 0 0;
+			font: 14px var(--mono);
+			white-space: pre-wrap;
+		}
+
+		.chip {
+			display: inline-grid;
+			place-items: center;
+			width: 58px;
+			height: 46px;
+			margin-right: 6px;
+			padding: 0;
+			border: 2px solid var(--ink);
+			border-radius: 9px;
+			box-shadow: none;
+			font: 700 12px var(--mono);
+		}
+
+		.chip.live {
+			background: var(--cheese);
+		}
+
+		.chip.ghost {
+			background: var(--blue-light);
+			border: 2px dashed var(--blue);
+			font-size: 19px;
+		}
+
+		.chip.wiped {
+			background: var(--paper3);
+			border: 2px dotted var(--muted);
+			color: var(--muted);
+		}
+
+		.chip.reused {
+			background: var(--green-light);
+			border-color: var(--green);
+		}
+
+		.filebox {
+			padding: 14px;
+			margin-bottom: 12px;
+			border: 2px solid var(--ink);
+			border-radius: 12px;
+			background: #fff;
+			font-weight: 800;
+		}
+
+		.stops {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			gap: 6px;
+			margin-bottom: 6px;
+		}
+
+		.stops button {
+			min-height: 36px;
+			padding: 4px;
+			font-size: 12px;
+			box-shadow: none;
+		}
+
+		.desk {
+			min-height: 100px;
+			padding: 12px;
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px;
+			align-items: flex-start;
+			border: 2px solid var(--ink);
+			border-radius: 12px;
+			background: var(--blue-light);
+		}
+
+		.ico {
+			width: 100px;
+			padding: 8px 4px;
+			font-size: 13px;
+			word-break: break-all;
+			box-shadow: none;
+		}
+
+		.ico span {
+			display: block;
+			font-size: 30px;
+		}
+
+		.ico.sel {
+			background: var(--cheese);
+		}
+
+		.ico.broken {
+			border-style: dashed;
+			color: var(--tomato);
+		}
+
+		.bin {
+			margin-top: 10px;
+			padding: 14px;
+			border: 2px dashed var(--tomato);
+			border-radius: 12px;
+			background: #fff8ef;
+			font-weight: 700;
+		}
+
+		.narr {
+			min-height: 5em;
+			padding: 10px 14px;
+			border-left: 5px solid var(--blue);
+			border-radius: 6px;
+			background: var(--blue-light);
+		}
+
+		.viewer {
+			margin-top: 12px;
+			border: 2px solid var(--ink);
+			border-radius: 12px;
+			background: #fff;
+			overflow: hidden;
+		}
+
+		.viewer header {
+			padding: 6px 12px;
+			border-bottom: 2px solid var(--ink);
+			background: var(--cheese);
+			font-weight: 800;
+		}
+
+		.viewer pre {
+			margin: 0;
+			padding: 12px;
+			white-space: pre-wrap;
+			font: 15px var(--mono);
+		}
+
+		.disk {
+			display: grid;
+			grid-template-columns: repeat(8, 1fr);
+			gap: 5px;
+		}
+
+		.blk {
+			aspect-ratio: 1;
+			display: grid;
+			place-items: center;
+			border: 2px solid var(--ink);
+			border-radius: 8px;
+			font: 700 12px var(--mono);
+		}
+
+		.blk.free {
+			border: 2px dotted var(--line);
+			color: var(--muted);
+		}
+
+		.blk.ghost {
+			background: transparent;
+			border-style: dashed;
+			font-size: 16px;
+		}
+
+		#toc {
+			margin: 0;
+			padding-left: 20px;
+			font: 14px var(--mono);
+		}
+
+		/* ===== BIT LAB ===== */
+		#bitOut {
+			margin: 6px 0;
+			text-align: center;
+			font: 800 30px var(--mono);
+			overflow-x: auto;
+		}
+
+		#bitLab {
+			display: flex;
+			gap: 4px;
+			justify-content: center;
+			overflow-x: auto;
+			padding: 4px;
+		}
+
+		.col {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 3px;
+		}
+
+		.ch {
+			height: 34px;
+			font: 800 22px var(--mono);
+		}
+
+		.num {
+			font: 11px var(--mono);
+			color: var(--muted);
+		}
+
+		.bit {
+			width: 28px;
+			min-height: 28px;
+			padding: 0;
+			font: 700 13px var(--mono);
+			box-shadow: none;
+		}
+
+		.bit.on {
+			background: var(--cheese);
+		}
+
+		/* ===== QUIZ, REPORT, FOOTER ===== */
+		#qText {
+			font-size: 22px;
+			font-weight: 800;
+			line-height: 1.3;
+		}
+
+		#shelf {
+			display: grid;
+			gap: 8px;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		#shelf li {
+			padding: 10px 12px;
+			border: 2px solid var(--line);
+			border-radius: 10px;
+		}
+
+		#shelf li.got {
+			border-color: var(--ink);
+			background: #fff6d9;
+		}
+
+		.report div {
+			display: flex;
+			justify-content: space-between;
+			gap: 12px;
+			padding: 6px 0;
+			border-bottom: 1px dashed var(--line);
+		}
+
+		footer {
+			margin-top: 70px;
+			padding-top: 24px;
+			border-top: 2px solid var(--ink);
+		}
+
+		footer a {
+			color: var(--blue);
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			* {
+				transition: none !important;
+			}
+			html {
+				scroll-behavior: auto;
+			}
+		}
+
+		/* SSD cleaned block*/
+		
+		.blk.wiped {
+			background: var(--paper3);
+			border: 2px dotted var(--muted);
+			color: var(--muted);
+		}
+
+		/* Hex grid */
+		
+		.hex {
+			display: grid;
+			grid-template-columns: repeat(8, 1fr);
+			gap: 4px;
+			max-width: 380px;
+			margin: 12px 0;
+		}
+
+		.hx {
+			min-height: 0;
+			padding: 6px 0;
+			font: 700 14px var(--mono);
+			box-shadow: none;
+			border-width: 1px;
+		}
+
+		.hx.in {
+			background: var(--cheese);
+		}
 	</style>
+</head>
 </head>
 <body>
     <!-- Status bar -->
@@ -23,109 +647,341 @@
         <button id="sound" class="soft">🔊</button>
     </div>
     <!-- Toast -->
-    <div id="toast" class="toast"></div>
-    <!-- Main content -->
+    <div id="toast"></div>
     <main>
+        <!-- intro -->
         <header>
-            <p class="eyebrow">cheeseOS &middot; DIGITAL FORENSICS LAB</p>
+            <p class="small-title">cheeseOS &middot; DIGITIAL FORENSICS LAB</p>
             <h1>Where do broken files go?</h1>
-            <p class="subtitle">
-                When you delete a file, it vanishes from your system completely...
-                <i>or is it?</i>
+            <p class="intro">
+                When you delete a file, it vanishes from your system completely... <i>or is it?</i>
             </p>
             <div class="card tint">
+                🧀 Meet cheeseOS
                 <p>
-                    Like macOS, cheeseOS is the fictional computer built for this lab.. <i>because Mac and Cheese ykyk</i>
+                    Like macOS, cheeseOS is the fictional computer built for this lab.. <i>because Mac and Cheese ykyk</i>.
                     It has a desktop, files, folders, and a storage drive. It's trash or recycle bin is called the <strong>Cheese Bin</strong>.
                     When you delete a file, it travels down this path:
                 </p>
-                <!-- Path of the deleted file -->
-                <div class="osmap">
+                <div class="file-path">
                     <span>DESKTOP</span>-><span>CHEESE BIN</span>-><span>FILESYSTEM</span>-><span>STORAGE</span>
                 </div>
-                <!-- Analogy -->
                 <p>
-                    <b>🧀</b>
+                    When you try to save a file, let's say <code>secrets.txt</code> then your computer needs to store two things:
+                </p>
+                <ul>
+                    <li><b>Data</b>: the contents of the file</li>
+                    <li><b>Metadata</b>: information about the file</li>
+                </ul>
+                <p>
+                    These two are not saved together. The metadata is stored 
                 </p>
             </div>
         </header>
         <!-- Warm-up quiz -->
         <section class="section" id="quiz">
-            <p class="eyebrow">Quick question</p>
-            <h2>When you empty the Cheese Bin, what disappears first?</h2>
-            <p class="subtitle">Don't overthink. Just lock in a guess.</p>
+            <p class="small-title">Quick Question</p>
+            <h2></h2>
+                    <!-- content -->
+            <p class="intro">
+            </p>
             <div class="card">
+                <!-- Choices are in JS -->
                 <div id="hookChoices" class="choices"></div>
+                <!-- Answers revealed after the answer is picked -->
                 <div id="hookReveal" class="reveal" hidden>
                     <p><b id="hookReply"></b></p>
-                    <p>
                         Fun fact: when you delete a file, your computer doesn't erase it.
                         It just <b>forgets where it put it</b>. For our pizza shop, even
                         if you throw away the pizza in the trash, it still stays there
                         until the trash is emptied. The same goes for your computer.
+                    <p class="muted">
+                        Don't overthink, just do it!
                     </p>
                 </div>
             </div>
         </section>
-        <!-- Level 1: the deletion dial + unlink -->
+
+        <!-- Level 1: Deletion dial -->
         <section class="section" id="dial">
-            <p class="eyebrow">Level 1 &middot; the deletion dial</p>
-            <h2>"Delete" is NOT just one event.</h2>
-            <p class="subtitle">
-                When you delete a file, your computer doesn't delete it forever.
-                It goes through a series of steps before getting permanently deleted.
-                Drag the dial to see what happens when you delete a file.
+            <p class="small-title">Level 1 &middot; The Deletion Dial</p>
+                <h2>"Delete" is not one event.</h2>
+                <p class="intro">
+                <!-- PIZZA ANALOGY -->
+                 <b></b>
+                <b></b>
             </p>
             <div class="card">
-                <h3>First, pick the kind of drive in this computer. (It matters)</h3>
+                <h3>Pick a type of storage drive for this computer </h3>
                 <div class="row">
-                    <button id="hdd" class="tab on">💽 HDD</button>
-                    <button id="ssd" class="tab">💾 SSD</button>
+                    <button id="hdd" class="tab on">💽 HDD (spinning disk)</button>
+                    <button id="ssd" class="tab">⚡ SSD (flash)</button>
                 </div>
                 <!-- Explanation of the drive -->
                 <p id="driveInfo" class="callout"></p>
-                <!-- File picture -->
-                <div id="dialfile" class="filebox">secret.txt</div>
-                <!-- Checkpoints for steps -->
+                <div id="dialFile" class="filebox">🧀 secret.txt</div>
                 <div id="stops" class="stops"></div>
-                <!-- Slider -->
-                <input type="range" id="dialRange" min="0" max="3" step="0.01" value="0">
-                <!-- Analogy -->
-                <div card="strip"></div>
+                <!-- 0 = Desktop, 3 = Overwrittern -->
+                <input id="dialRange" type="range" min="0" max="3" step="0.01" value="0">
+                <div class="file-info">
+                    <!-- content -->
+                    <b></b><span id="dName"></span><b></b><span id="dNames"></span><b></b><span id="dChips"></span>
+                </div>
                 <h3 id="dTitle"></h3>
                 <p id="dText"></p>
-                <p><b>Can you get it back?</b><span id="dMeter"></span></p>
+                <p><b>Can you get it back?</b> <span id="dMeter"></span></p>
             </div>
         </section>
-        <!-- Level 2: anatomy of a file -->
+
+        <!-- Level 2: Anatomy of a file -->
         <section class="section" id="anatomy">
-            <p class="eyebrow">Level 2 &middot; anatomy of a file</p>
-            <h2>filename != file</h2>
-            <p class="subtitle">
-                <!-- Analogy -->
-            </p>
-            <div></div> <!-- card -->
+            <p class="small-title">Level 2 &middot; anatomy of a file</p>
+            <h2>A filename != the file itself</h2>
+                    <!-- content -->
+            <p class="intro"></p>
+            <div class="card">
+                <div id="anaTabs" class="row"></div>
+                <h3 id="anaTitle"></h3>
+                <p id="anaText"></p>
+                <div class="file-info"><pre id="anaDemo"></pre></div>
+                    <!-- content -->
+                <p class="callout">
+                    <b></b>  <b></b>
+                </p>
+            </div>
         </section>
-        <!-- Level 3: Desktop lab -->
+
+        <!-- lvl 3: Desktop lab -->
         <section class="section" id="lab">
-            <p class="eyebrow">Level 3 &middot; desktop lab</p>
-            <h2>Can you make <code>secrets.txt</code> disappear, but keep its contents?</h2>
-            <p class="subtitle">
-                <!-- Shelves explanation -->
+            <p class="small-title">Level 3 &middot; desktop lab</p>
+            <h2>Can you make <code>secrets.txt</code> disappear, but keep its contents?</h2>            
+                    <!-- content -->
+            <p class="intro">
+
             </p>
             <div class="card">
-                <!-- card -->
-            </div>
-            <!-- Level 4: Fragments -->
-            <section class="section" id="fragments">
-                <p class="eyebrow">Level 4 &middot; fragments</p>
-                <h2>What happens when a file is fragmented?</h2>
-                <p class="subtitle">
-                    <!-- Shelves explanation -->
-                </p>
-                <div class="card">
-                    <!-- card -->
+                <p><b id="missionStatus"></b></p>
+                <div id="desk" class="desktop"></div>
+                <div id="bin" class="bin">
+                    🗑 Cheese Bin <span id="binList" class="muted"></span>
                 </div>
+                <div class="row">
+                    <button id="btnTrash" class="primary">Move picked file to bin</button>
+                    <button id="btnUndo" class="soft">Undo bin</button>
+                    <button id="btnLink" class="soft">Give it a 2nd name</button>
+                    <button id="btnOpen" class="soft">Open picked file</button>
+                </div>
+                <div class="row">
+                    <button id="btnEmpty" class="primary">Empty bin</button>
+                    <button id="btnSave" class="soft">Save a new file</button>
+                    <button id="btnRecover" class="soft">Run recovery tool</button>
+                    <button id="btnTrim" class="soft" hidden>Send TRIM (SSD)</button>
+                    <button id="btnReset" class="soft">Reset</button>
+                </div>
+                <p class="muted">Tip: You can also drag and drop the file onto the bin.</p>
+                <p id="narr" class="status-box"></p>
+                <!-- Show contents of the opened file -->
+                <div id="viewer" class="viewer" hidden>
+                    <header id="viewerTitle"></header>
+                    <pre id="viewerText"></pre>
+                </div>
+                    <!-- content -->
+                <h3></h3>
+                <!-- 24 blocks -->
+                <div id="disk" class="disk"></div>
+                <p class="muted">
+                    key: <span class="live">colored</span> = live, <span class="ghost">ghost</span> = deleted but still there, <span class="cleaned">cross</span> = cleaned, <span class="empty">number</span> = empty
+                </p>
+                    <!-- content -->
+                <h3></h3>
+                <ul id="toc"></ul>
+            </div>
+        </section>
+
+        <!-- Level 4: Fragments -->
+        <section class="section" id="frag">
+            <p class="small-title">Level 4 &middot; fragments</p>
+            <h2>What if only a part of a ghost survives?</h2>
+                    <!-- content -->
+            <p class="intro">
+                Deleted data can be writtern block by block. When a file is fragmented, one block might get overwrittern while the other one survives.
+            </p>
+            <div class="card">
+                <div class="file-info">
+                    <!--Tap a block to overwrite it.-->
+                    <b></b><span id="fragChips">What is left</span><b></b>
+                    <pre id="fragText"></pre>
+                </div>
+                <div class="row">Try again<button id="fragReset" class="soft"></button></div>
+                    <!-- content -->
+                <p>
+                     <i></i>
+                </p>
+            </div>
+        </section>
+
+        <!-- Level 5: Carving -->
+        <section class="section" id="carve">
+            <p class="small-title">Level 5 &middot; Carving</p>
+            <h2>No filename? No problem!</h2>
+                    <!-- content -->
+            <p class="intro">
+                 <b></b> <code></code>  <code></code>
+            </p>
+            <div class="card">
+                <div id="hex" class="byte-grid"></div>
+                <div class="row">
+                    <button id="btnCarve" class="primary">Carve it</button
+                    ><button id="btnCarveReset" class="soft">Clear</button>
+                </div>
+                <p id="carveMsg" class="callout">Can you tap the bytes where the photo starts and ends?</p>
+            </div>
+        </section>
+
+        <!-- Level 6: Bit lab -->
+        <section class="section" id="bits">
+            <p class="small-title">Level 6 &middot; Bit Lab</p>
+                    <!-- content -->
+            <h2>A file is bytes, and every bytes are bits. Bits can flip.</h2>
+                    <!-- content -->
+            <p class="intro">
+
+            </p>
+            <div class="card">
+                <!-- Character that the current bits spell -->
+                <div id="bitOut"></div>
+                <!-- One bit button per letter (In JS) -->
+                <div id="bitLab"></div>
+                <p>
+                    Goal: turn <b>hello world!</b> into <b>HELLO WORLD!</b> with the fewest
+                    flips. Flips so far: <b id="bitFlips">0</b>
+                </p>
+                <p id="bitWin" class="callout" hidden></p>
+                <details>
+                    <summary>Stuck? Hint</summary>
+                    <!-- content -->
+                    <p>
+                        Look at the numbers under the letters. They differ by exactly 32. h is 104 and H is 72. Turn on/off the bits next to it to flip the letter.
+                    </p>
+                </details>
+                <button id="bitReset" class="soft">Reset</button>
+            </div>
+        </section>
+
+        <!-- Level 7: Myth or fact? -->
+        <section class="section" id="quiz">
+            <p class="small-title">Level 7 &middot; myth or fact?</p>
+            <h2>Knowledge Check</h2>
+            <div class="card">
+                <p>Current streak: <b id="qStreak">0</b> 🔥</p>
+                <p id="qText"></p>
+                <div id="qBtns" class="row">
+                    <button id="qFact" class="primary">FACT</button>
+                    <button id="qMyth" class="soft">MYTH</button>
+                </div>
+                <p id="qWhy" class="callout" hidden></p>
+                <button id="qNext" class="primary" hidden>Next statement →</button>
+            </div>
+        </section>
+
+        <!-- Real life application -->
+        <section class="section" id="matters">
+                    <!-- content -->
+            <p class="small-title"></p>
+                    <!-- content -->
+            <h2></h2>
+            <div class="grid3">
+                <div class="card">
+                    <!-- content -->
+                    <h3></h3>
+                    <!-- content -->
+                    <p>
+
+                    </p>
+                </div>
+                <div class="card">
+                    <!-- content -->
+                    <h3></h3>
+                    <!-- content -->
+                    <p>
+
+                    </p>
+                </div>
+                <div class="card">
+                    <!-- content -->
+                    <h3></h3>
+                    <!-- content -->
+                    <p>
+
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lab report -->
+        <section class="section" id="finale">
+            <p class="small-title">Lab report &middot; final checkpoint</p>
+            <h2>So, where do broken files go?</h2>
+            <div class="card tint">
+                <h3>Nowhere! They never left.</h3>
+                <p>
+                     <b></b>  <b></b>
+                </p>
+                <!-- content -->
+                <p>
+                     <i></i>
+                    <i></i> <i></i>
+                    <i></i>
+                </p>
+            </div>
+            <!-- report, see paintHud() -->
+            <div class="card green report">
+                <h3 style="margin-top: 0">Your lab report</h3>
+                <div><span>Session time</span><b id="repTime"></b></div>
+                <div><span>Experience earned</span><b id="repXp"></b></div>
+                <div><span>Desktop mission</span><b id="repMission"></b></div>
+                <div><span>Bit challenge</span><b id="repBits"></b></div>
+                <div><span>Quiz correct</span><b id="repQuiz"></b></div>
+                <div><span>Best streak</span><b id="repStreak"></b></div>
+                <h3>Badges</h3>
+                <ul id="shelf"></ul>
+                <div class="row">
+                    <button id="shareBtn" class="primary">Share my progress</button>
+                </div>
+                <p id="shareMsg" class="muted"></p>
+            </div>
+        </section>
+
+
+        <!-- footer -->
+        <footer>
+            <!-- content -->
+            <h3></h3>
+            <!-- content -->
+            <p>
+
+            </p>
+            <!-- content -->
+            <h3></h3>
+            <!-- content -->
+            <p>
+                <a href="https://man.archlinux.org/man/unlink.2" target="_blank" rel="noreferrer"></a>
+
+                <a href="https://specifications.freedesktop.org/trash/latest/" target="_blank" rel="noreferrer"></a>
+
+                <a href="https://www.kernel.org/doc/html/latest/filesystems/ext4/inodes.html" target="_blank" rel="noreferrer"></a>
+
+                <a href="https://man7.org/linux/man-pages/man8/fstrim.8.html" target="_blank" rel="noreferrer"></a>
+
+                <a href="https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8354.pdf" target="_blank" rel="noreferrer"></a>
+            </p>
+            <!-- content -->
+            <h3></h3>
+            <!-- content -->
+            <p>
+
+            </p>
+        </footer>
     </main>
 </body>
 </html>
