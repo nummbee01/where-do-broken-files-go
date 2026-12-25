@@ -44,6 +44,8 @@
 				sans-serif;
 		}
 
+		/* The browser’s default [hidden] rule can be overridden by other display rules.
+		   This rule makes sure hidden interface panels really stay hidden. */
 		[hidden] {
 			display: none !important;
 		}
@@ -82,7 +84,7 @@
 			margin: 0 0 13px;
 		}
 
-		.lede {
+		.intro {
 			color: var(--muted);
 			font-size: 18px;
 		}
@@ -91,7 +93,7 @@
 			color: var(--muted);
 		}
 
-		.eyebrow {
+		.small-title {
 			margin: 0 0 8px;
 			color: var(--tomato);
 			font: 800 12px/1.4 var(--mono);
@@ -239,7 +241,8 @@
 			transition: width 0.35s;
 		}
 
-		#snd {
+		#snd,
+		#sound {
 			min-height: 34px;
 			padding: 2px 8px;
 			box-shadow: none;
@@ -273,8 +276,7 @@
 			opacity: 1;
 		}
 
-		/* ===== INTRO + HOOK ===== */
-		.osmap {
+		.file-path {
 			display: flex;
 			flex-wrap: wrap;
 			align-items: center;
@@ -282,7 +284,7 @@
 			font: 700 11px var(--mono);
 		}
 
-		.osmap span {
+		.file-path span {
 			padding: 7px 10px;
 			border: 1px solid var(--line);
 			border-radius: 9px;
@@ -301,7 +303,7 @@
 			border-width: 2px;
 		}
 
-		.choices .tag {
+		.choices .answer-label {
 			display: block;
 			margin-top: 2px;
 			font: 800 12px var(--mono);
@@ -309,8 +311,7 @@
 		}
 
 		.choices .picked {
-			outline: 4px solid var(--ink);
-			outline-offset: 2px;
+			outline: none;
 		}
 
 		.reveal {
@@ -321,7 +322,7 @@
 			background: #fff8ef;
 		}
 
-		.strip {
+		.file-info {
 			padding: 12px;
 			margin: 12px 0;
 			border: 2px solid var(--ink);
@@ -330,20 +331,20 @@
 			overflow-x: auto;
 		}
 
-		.strip b {
+		.file-info b {
 			display: block;
 			margin-top: 6px;
 			font: 700 12px var(--mono);
 			color: var(--muted);
 		}
 
-		.strip pre {
+		.file-info pre {
 			margin: 4px 0 0;
 			font: 14px var(--mono);
 			white-space: pre-wrap;
 		}
 
-		.chip {
+		.block-tile {
 			display: inline-grid;
 			place-items: center;
 			width: 58px;
@@ -356,23 +357,23 @@
 			font: 700 12px var(--mono);
 		}
 
-		.chip.live {
+		.block-tile.live {
 			background: var(--cheese);
 		}
 
-		.chip.ghost {
+		.block-tile.ghost {
 			background: var(--blue-light);
 			border: 2px dashed var(--blue);
 			font-size: 19px;
 		}
 
-		.chip.wiped {
+		.block-tile.wiped {
 			background: var(--paper3);
 			border: 2px dotted var(--muted);
 			color: var(--muted);
 		}
 
-		.chip.reused {
+		.block-tile.reused {
 			background: var(--green-light);
 			border-color: var(--green);
 		}
@@ -400,7 +401,7 @@
 			box-shadow: none;
 		}
 
-		.desk {
+		.desktop {
 			min-height: 100px;
 			padding: 12px;
 			display: flex;
@@ -412,7 +413,7 @@
 			background: var(--blue-light);
 		}
 
-		.ico {
+		.file-icon {
 			width: 100px;
 			padding: 8px 4px;
 			font-size: 13px;
@@ -420,16 +421,16 @@
 			box-shadow: none;
 		}
 
-		.ico span {
+		.file-icon span {
 			display: block;
 			font-size: 30px;
 		}
 
-		.ico.sel {
+		.file-icon.selected {
 			background: var(--cheese);
 		}
 
-		.ico.broken {
+		.file-icon.broken {
 			border-style: dashed;
 			color: var(--tomato);
 		}
@@ -443,7 +444,7 @@
 			font-weight: 700;
 		}
 
-		.narr {
+		.status-box {
 			min-height: 5em;
 			padding: 10px 14px;
 			border-left: 5px solid var(--blue);
@@ -479,7 +480,7 @@
 			gap: 5px;
 		}
 
-		.blk {
+		.disk-block {
 			aspect-ratio: 1;
 			display: grid;
 			place-items: center;
@@ -488,12 +489,12 @@
 			font: 700 12px var(--mono);
 		}
 
-		.blk.free {
+		.disk-block.free {
 			border: 2px dotted var(--line);
 			color: var(--muted);
 		}
 
-		.blk.ghost {
+		.disk-block.ghost {
 			background: transparent;
 			border-style: dashed;
 			font-size: 16px;
@@ -505,7 +506,6 @@
 			font: 14px var(--mono);
 		}
 
-		/* ===== BIT LAB ===== */
 		#bitOut {
 			margin: 6px 0;
 			text-align: center;
@@ -521,19 +521,19 @@
 			padding: 4px;
 		}
 
-		.col {
+		.bit-column {
 			display: flex;
 			flex-direction: column;
 			align-items: center;
 			gap: 3px;
 		}
 
-		.ch {
+		.letter {
 			height: 34px;
 			font: 800 22px var(--mono);
 		}
 
-		.num {
+		.number {
 			font: 11px var(--mono);
 			color: var(--muted);
 		}
@@ -550,7 +550,6 @@
 			background: var(--cheese);
 		}
 
-		/* ===== QUIZ, REPORT, FOOTER ===== */
 		#qText {
 			font-size: 22px;
 			font-weight: 800;
@@ -571,7 +570,7 @@
 			border-radius: 10px;
 		}
 
-		#shelf li.got {
+		#shelf li.unlocked {
 			border-color: var(--ink);
 			background: #fff6d9;
 		}
@@ -603,17 +602,13 @@
 			}
 		}
 
-		/* SSD cleaned block*/
-		
-		.blk.wiped {
+		.disk-block.wiped {
 			background: var(--paper3);
 			border: 2px dotted var(--muted);
 			color: var(--muted);
 		}
 
-		/* Hex grid */
-		
-		.hex {
+		.byte-grid {
 			display: grid;
 			grid-template-columns: repeat(8, 1fr);
 			gap: 4px;
@@ -621,7 +616,7 @@
 			margin: 12px 0;
 		}
 
-		.hx {
+		.byte {
 			min-height: 0;
 			padding: 6px 0;
 			font: 700 14px var(--mono);
@@ -629,16 +624,320 @@
 			border-width: 1px;
 		}
 
-		.hx.in {
+		.byte.highlighted {
 			background: var(--cheese);
 		}
-	</style>
-</head>
+
+        .scene-panel {
+            margin-top: 22px;
+            padding: 14px;
+            border: 2px dashed var(--line);
+            border-radius: 14px;
+            background: var(--paper2);
+        }
+
+        .scene-panel h4 {
+            margin: 0 0 10px;
+            font-size: 17px;
+        }
+
+        .scene-controls {
+            display: grid;
+            gap: 10px;
+        }
+
+        .scene-controls label {
+            display: block;
+            font-weight: 700;
+        }
+
+        .scene-controls input {
+            width: 100%;
+            accent-color: var(--tomato);
+        }
+
+        .scene-ends {
+            display: flex;
+            justify-content: space-between;
+            gap: 6px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .scene-picks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .scene-pick {
+            min-height: 36px;
+            padding: 6px 12px;
+            box-shadow: none;
+        }
+
+        .scene-pick.on {
+            background: var(--cheese);
+        }
+
+        .scene-panel svg {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin-top: 12px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #f3fbfe;
+        }
+
+        .scene-panel svg * {
+            transition: all 0.45s;
+        }
+
+        .scene-panel svg .bob {
+            animation: sceneBob 2.2s ease-in-out infinite;
+        }
+
+        @keyframes sceneBob {
+            50% {
+                translate: 0 -5px;
+            }
+        }
+
+        .scene-panel svg text {
+            font: 700 14px system-ui, sans-serif;
+            text-anchor: middle;
+            fill: #1d2030;
+        }
+
+        .scene-note {
+            margin: 10px 0 0;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: var(--green-light);
+        }
+
+        .drive-info {
+            white-space: pre-line;
+        }
+
+        .drive-info:empty {
+            display: none;
+        }
+
+        @keyframes fxShake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+
+        @keyframes fxPop {
+            0%, 100% { transform: scale(1); }
+            40% { transform: scale(1.16); }
+        }
+
+        @keyframes fxFly {
+            to {
+                transform: translate(var(--dx), var(--dy)) rotate(180deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fxShimmer {
+            to { background-position: -200% 0; }
+        }
+
+        @keyframes fxFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: none; }
+        }
+
+        @keyframes fxFloatSpin {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-3px) rotate(7deg); }
+        }
+
+        @keyframes fxPulse {
+            0%, 100% { box-shadow: 0 3px 0 var(--ink); }
+            50% {
+                box-shadow: 0 3px 0 var(--ink), 0 0 0 5px rgba(239, 184, 47, 0.22);
+            }
+        }
+
+        @keyframes fxSpin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes fxStagger {
+            from { opacity: 0; transform: translateY(7px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .brand-cheese {
+            display: inline-block;
+            transform-origin: 50% 65%;
+            animation: fxFloatSpin 3s ease-in-out infinite;
+        }
+
+        .fx-pulse {
+            animation: fxPulse 1.7s ease-in-out infinite;
+        }
+
+        .fx-loading {
+            position: relative;
+        }
+
+        .fx-loading::before {
+            content: "";
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            margin-right: 8px;
+            vertical-align: -1px;
+            border: 2px solid currentColor;
+            border-right-color: transparent;
+            border-radius: 50%;
+            animation: fxSpin 0.65s linear infinite;
+        }
+
+        #shelf li {
+            animation: fxStagger 0.3s ease both;
+            animation-delay: calc(var(--stagger, 0) * 35ms);
+        }
+
+        .choices button.fx-tilt:hover {
+            transform: rotate(-0.6deg) translateY(-1px);
+        }
+
+        .file-icon.fx-tilt:hover {
+            transform: rotate(-1.2deg) translateY(-2px);
+        }
+
+        .fx-shake { animation: fxShake 0.38s ease; }
+        .fx-pop { animation: fxPop 0.28s ease; }
+
+        .fx-particle {
+            position: fixed;
+            z-index: 1000;
+            pointer-events: none;
+            animation: fxFly 0.8s ease-out forwards;
+            font-size: 16px;
+        }
+
+        .fx-tilt {
+            transition: transform 0.2s ease;
+        }
+
+        .fx-tilt:hover {
+            transform: rotate(-1.5deg) translateY(-2px);
+        }
+
+        .fx-scroll {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.45s, transform 0.45s;
+        }
+
+        .fx-scroll.fx-in {
+            opacity: 1;
+            transform: none;
+        }
+
+        [data-tip] {
+            position: relative;
+            cursor: help;
+            text-decoration: underline dotted;
+            text-underline-offset: 3px;
+        }
+
+        [data-tip]::after {
+            content: attr(data-tip);
+            position: absolute;
+            left: 50%;
+            bottom: 130%;
+            z-index: 20;
+            max-width: min(260px, 80vw);
+            width: max-content;
+            padding: 6px 9px;
+            color: #fff;
+            background: var(--ink);
+            border-radius: 8px;
+            font: 12px/1.35 var(--mono);
+            white-space: normal;
+            opacity: 0;
+            pointer-events: none;
+            transform: translate(-50%, 5px);
+            transition: opacity 0.18s, transform 0.18s;
+        }
+
+        [data-tip]:hover::after,
+        [data-tip]:focus-visible::after {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        #disk.fx-scan {
+            position: relative;
+            isolation: isolate;
+        }
+
+        #disk.fx-scan::after {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            z-index: 4;
+            pointer-events: none;
+            border-radius: 10px;
+            background: linear-gradient(
+                110deg,
+                transparent 30%,
+                rgba(239, 184, 47, 0.48) 50%,
+                transparent 70%
+            ) 0 0 / 220% 100%;
+            animation: fxShimmer 1s linear infinite;
+        }
+
+        #dialFile {
+            transition: transform 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+        }
+
+        .file-icon,
+        .disk-block,
+        .block-tile {
+            transition: transform 0.16s ease, filter 0.16s ease;
+        }
+
+        .file-icon:hover,
+        .disk-block:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.04);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .fx-shake,
+            .fx-pop,
+            .fx-particle,
+            .fx-pulse,
+            .brand-cheese,
+            .fx-loading::before,
+            #shelf li,
+            .scene-panel svg *,
+            #disk.fx-scan::after {
+                animation: none !important;
+            }
+
+            .fx-scroll {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+</style>
 </head>
 <body>
     <!-- Status bar -->
     <div id="hud">
-        <span class="brand">🧀 cheeseOS</span>
+        <span class="brand"><span class="brand-cheese" aria-hidden="true">🧀</span> cheeseOS</span>
         <span id="lv">LV 1</span>
         <span class="track"><i id="xpFill"></i></span>
         <span id="xpNum">0 XP</span>
@@ -657,7 +956,8 @@
                 When you delete a file, it vanishes from your system completely... <i>or is it?</i>
             </p>
             <div class="card tint">
-                🧀 Meet cheeseOS
+                <h2>🧀 Meet cheeseOS</h2>
+                 
                 <p>
                     Like macOS, cheeseOS is the fictional computer built for this lab.. <i>because Mac and Cheese ykyk</i>.
                     It has a desktop, files, folders, and a storage drive. It's trash or recycle bin is called the <strong>Cheese Bin</strong>.
@@ -666,6 +966,7 @@
                 <div class="file-path">
                     <span>DESKTOP</span>-><span>CHEESE BIN</span>-><span>FILESYSTEM</span>-><span>STORAGE</span>
                 </div>
+                <br>
                 <p>
                     When you try to save a file, let's say <code>secrets.txt</code> then your computer needs to store two things:
                 </p>
@@ -674,16 +975,29 @@
                     <li><b>Metadata</b>: information about the file</li>
                 </ul>
                 <p>
-                    These two are not saved together. The metadata is stored 
+                    The computer stores these two separately so that it can file and manage the data properly.
+                </p>
+                <p>
+                    These two are usually connected by a directory entry within the storage on Linux file systems such as <code data-tip="A Linux filesystem type">ext4</code> this is called inode in our example of <code>secret.txt</code> let's assume it is given an inode number of forty five.
+                </p>
+                <p>
+                    An <strong data-tip="A Unix-like filesystem record for metadata and block references">inode</strong> is a data structure in UNIX based systems that stores file information like owner, permissions, timestamps, references to data blocks, file size, etc.
+                </p>
+                <p>
+                    The <strong data-tip="Storage units that contain the file data">data blocks</strong> are basically the blocks that contains a fragment of a data, for example <code>hello world</code> can be separated into different blocks where block <code>7</code> might contain <code>HEL</code> block <code>10</code> might contain <code>LO</code> and block <code>20</code> might contain <code>WORLD!</code>.
+                </p>
+                <p>
+                    <b>In a nutshell:</b> A <b>file name</b> helps us define the file, the <b>metadata</b> describes and locates the file and the <b>data blocks</b> contain the actual contents.
                 </p>
             </div>
         </header>
         <!-- Warm-up quiz -->
-        <section class="section" id="quiz">
+        <section class="section" id="hook">
             <p class="small-title">Quick Question</p>
-            <h2></h2>
-                    <!-- content -->
+            <h2>What do you think happens when you delete a file from the Cheese Bin?</h2>
+            <!-- WRITE paragraph: Lock in a guess. After you pick, every answer lights up from red to green by how close it ... -->
             <p class="intro">
+                Pick the answer you think is closest. After you choose, compare your guess with what the filesystem actually does.
             </p>
             <div class="card">
                 <!-- Choices are in JS -->
@@ -691,12 +1005,14 @@
                 <!-- Answers revealed after the answer is picked -->
                 <div id="hookReveal" class="reveal" hidden>
                     <p><b id="hookReply"></b></p>
-                        Fun fact: when you delete a file, your computer doesn't erase it.
-                        It just <b>forgets where it put it</b>. For our pizza shop, even
-                        if you throw away the pizza in the trash, it still stays there
-                        until the trash is emptied. The same goes for your computer.
+                    <p>
+                        When the Cheese Bin is emptied, the filename is removed from the system, and the space it occupied is marked as "available" for the new data.
+                    </p>
+                    <p>
+                        However, this does not mean that the data isn't there. The data block still exists within the storage and can be recovered until it is overwritten by new data.
+                    </p>
                     <p class="muted">
-                        Don't overthink, just do it!
+                        We will explore this deletion process in-depeth in the upcoming levels. Keep going.
                     </p>
                 </div>
             </div>
@@ -704,32 +1020,19 @@
 
         <!-- Level 1: Deletion dial -->
         <section class="section" id="dial">
-            <p class="small-title">Level 1 &middot; The Deletion Dial</p>
+            <p class="small-title">Level 1 &middot; 50 shades of deletion</p>
                 <h2>"Delete" is not one event.</h2>
                 <p class="intro">
-                <!-- PIZZA ANALOGY -->
-                 <b></b>
-                <b></b>
-            </p>
+                    When you delete a file, it goes through several phases before it is permanently gone. 
+                </p>
+                <p>
+                    Choose the type of storage device you want to explore, then move the slider to see what happens to a file as it is deleted.
+                </p>
+                <p class="muted">
+                   Move the slider to see the phases of deletion.
+                </p>
             <div class="card">
-                <h3>Pick a type of storage drive for this computer </h3>
-                <div class="row">
-                    <button id="hdd" class="tab on">💽 HDD (spinning disk)</button>
-                    <button id="ssd" class="tab">⚡ SSD (flash)</button>
-                </div>
-                <!-- Explanation of the drive -->
-                <p id="driveInfo" class="callout"></p>
-                <div id="dialFile" class="filebox">🧀 secret.txt</div>
-                <div id="stops" class="stops"></div>
-                <!-- 0 = Desktop, 3 = Overwrittern -->
-                <input id="dialRange" type="range" min="0" max="3" step="0.01" value="0">
-                <div class="file-info">
-                    <!-- content -->
-                    <b></b><span id="dName"></span><b></b><span id="dNames"></span><b></b><span id="dChips"></span>
-                </div>
-                <h3 id="dTitle"></h3>
-                <p id="dText"></p>
-                <p><b>Can you get it back?</b> <span id="dMeter"></span></p>
+                <!-- interactive scene of deletion -->
             </div>
         </section>
 
@@ -737,16 +1040,16 @@
         <section class="section" id="anatomy">
             <p class="small-title">Level 2 &middot; anatomy of a file</p>
             <h2>A filename != the file itself</h2>
-                    <!-- content -->
-            <p class="intro"></p>
+            <!-- WRITE: name, ID card and blocks; tap each layer -->
+            <p class="intro">Tap each layer to explore</p>
             <div class="card">
                 <div id="anaTabs" class="row"></div>
                 <h3 id="anaTitle"></h3>
                 <p id="anaText"></p>
                 <div class="file-info"><pre id="anaDemo"></pre></div>
-                    <!-- content -->
-                <p class="callout">
-                    <b></b>  <b></b>
+                <!-- WRITE: one file can have two names (hard link) -->
+                <p class="callout"> 
+                    Two files can point to the same data. This is called a <strong data-tip="Another directory that points to the same inode">hard link</strong>. Deleting one file does not remove the file's data as long as another hard link exists.
                 </p>
             </div>
         </section>
@@ -755,10 +1058,8 @@
         <section class="section" id="lab">
             <p class="small-title">Level 3 &middot; desktop lab</p>
             <h2>Can you make <code>secrets.txt</code> disappear, but keep its contents?</h2>            
-                    <!-- content -->
-            <p class="intro">
-
-            </p>
+            <!-- WRITE: 24 blocks, the contents list, and the mission -->
+            <p class="intro">Try playing with the desktop. You can also drag & drop the files onto the Cheese Bin.</p>
             <div class="card">
                 <p><b id="missionStatus"></b></p>
                 <div id="desk" class="desktop"></div>
@@ -785,15 +1086,15 @@
                     <header id="viewerTitle"></header>
                     <pre id="viewerText"></pre>
                 </div>
-                    <!-- content -->
+                <!-- WRITE: heading for the disk -->
                 <h3></h3>
                 <!-- 24 blocks -->
                 <div id="disk" class="disk"></div>
                 <p class="muted">
-                    key: <span class="live">colored</span> = live, <span class="ghost">ghost</span> = deleted but still there, <span class="cleaned">cross</span> = cleaned, <span class="empty">number</span> = empty
+                    <!-- NO CROSS HERE -->
+                    <span class="live">colored</span> = live, <span class="ghost">ghost</span> = deleted but still there, <span class="cleaned">cross</span> = cleaned, <span class="empty">number</span> = empty
                 </p>
-                    <!-- content -->
-                <h3></h3>
+                <h3>Files on the disk</h3>
                 <ul id="toc"></ul>
             </div>
         </section>
@@ -802,21 +1103,11 @@
         <section class="section" id="frag">
             <p class="small-title">Level 4 &middot; fragments</p>
             <h2>What if only a part of a ghost survives?</h2>
-                    <!-- content -->
             <p class="intro">
                 Deleted data can be writtern block by block. When a file is fragmented, one block might get overwrittern while the other one survives.
             </p>
             <div class="card">
-                <div class="file-info">
-                    <!--Tap a block to overwrite it.-->
-                    <b></b><span id="fragChips">What is left</span><b></b>
-                    <pre id="fragText"></pre>
-                </div>
-                <div class="row">Try again<button id="fragReset" class="soft"></button></div>
-                    <!-- content -->
-                <p>
-                     <i></i>
-                </p>
+                <!-- Interactive rendered using JS -->
             </div>
         </section>
 
@@ -824,10 +1115,12 @@
         <section class="section" id="carve">
             <p class="small-title">Level 5 &middot; Carving</p>
             <h2>No filename? No problem!</h2>
-                    <!-- content -->
             <p class="intro">
-                 <b></b> <code></code>  <code></code>
+                File carving is a recovery method that searches raw data for recognizable file signatures. It can work even when the original filename and filesystem record are missing. 
+                Every files contains <strong data-tip="A unique signature that identifies the file type">magic bytes</strong> that can be used to identify the file type.
             </p>
+            <p>
+                For example, JPEG files (photos) commonly begin with <code>FF D8</code> and end with <code>FF D9</code>. Can you find the signature bytes in the grid?</p>
             <div class="card">
                 <div id="hex" class="byte-grid"></div>
                 <div class="row">
@@ -841,11 +1134,11 @@
         <!-- Level 6: Bit lab -->
         <section class="section" id="bits">
             <p class="small-title">Level 6 &middot; Bit Lab</p>
-                    <!-- content -->
             <h2>A file is bytes, and every bytes are bits. Bits can flip.</h2>
-                    <!-- content -->
+            <!-- WRITE: letters are numbers, numbers are 8 bits -->
             <p class="intro">
-
+                Every character is represented by a number. In this lab, each number is shown as eight binary digits. Changing a bit changes the number, which can change the character.
+                Here, every letter is binary representation of its <strong data-tip="American Standard Code for Information Interchange">ASCII</strong> value. Flipping each bit completely changes the letter. 
             </p>
             <div class="card">
                 <!-- Character that the current bits spell -->
@@ -859,7 +1152,6 @@
                 <p id="bitWin" class="callout" hidden></p>
                 <details>
                     <summary>Stuck? Hint</summary>
-                    <!-- content -->
                     <p>
                         Look at the numbers under the letters. They differ by exactly 32. h is 104 and H is 72. Turn on/off the bits next to it to flip the letter.
                     </p>
@@ -884,40 +1176,6 @@
             </div>
         </section>
 
-        <!-- Real life application -->
-        <section class="section" id="matters">
-                    <!-- content -->
-            <p class="small-title"></p>
-                    <!-- content -->
-            <h2></h2>
-            <div class="grid3">
-                <div class="card">
-                    <!-- content -->
-                    <h3></h3>
-                    <!-- content -->
-                    <p>
-
-                    </p>
-                </div>
-                <div class="card">
-                    <!-- content -->
-                    <h3></h3>
-                    <!-- content -->
-                    <p>
-
-                    </p>
-                </div>
-                <div class="card">
-                    <!-- content -->
-                    <h3></h3>
-                    <!-- content -->
-                    <p>
-
-                    </p>
-                </div>
-            </div>
-        </section>
-
         <!-- Lab report -->
         <section class="section" id="finale">
             <p class="small-title">Lab report &middot; final checkpoint</p>
@@ -925,17 +1183,15 @@
             <div class="card tint">
                 <h3>Nowhere! They never left.</h3>
                 <p>
-                     <b></b>  <b></b>
+                    A <strong>deleted</strong> file is like <strong>someone finding a replacement for you even though you exist</strong>. You're still there, but just forgotten.
                 </p>
-                <!-- content -->
                 <p>
-                     <i></i>
-                    <i></i> <i></i>
-                    <i></i>
+                    Similarly, the file is still there even after getting cleared from the Trash. It stays there until it is overwritten by other data. Until it is overwritten, it can be brought back by different <strong>forensics tools</strong>.
                 </p>
             </div>
             <!-- report, see paintHud() -->
             <div class="card green report">
+                <p class="small-title">Congratulations! You have completed the lab. </p>
                 <h3 style="margin-top: 0">Your lab report</h3>
                 <div><span>Session time</span><b id="repTime"></b></div>
                 <div><span>Experience earned</span><b id="repXp"></b></div>
@@ -945,43 +1201,11 @@
                 <div><span>Best streak</span><b id="repStreak"></b></div>
                 <h3>Badges</h3>
                 <ul id="shelf"></ul>
-                <div class="row">
-                    <button id="shareBtn" class="primary">Share my progress</button>
-                </div>
-                <p id="shareMsg" class="muted"></p>
             </div>
         </section>
 
-
         <!-- footer -->
         <footer>
-            <!-- content -->
-            <h3></h3>
-            <!-- content -->
-            <p>
-
-            </p>
-            <!-- content -->
-            <h3></h3>
-            <!-- content -->
-            <p>
-                <a href="https://man.archlinux.org/man/unlink.2" target="_blank" rel="noreferrer"></a>
-
-                <a href="https://specifications.freedesktop.org/trash/latest/" target="_blank" rel="noreferrer"></a>
-
-                <a href="https://www.kernel.org/doc/html/latest/filesystems/ext4/inodes.html" target="_blank" rel="noreferrer"></a>
-
-                <a href="https://man7.org/linux/man-pages/man8/fstrim.8.html" target="_blank" rel="noreferrer"></a>
-
-                <a href="https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8354.pdf" target="_blank" rel="noreferrer"></a>
-            </p>
-            <!-- content -->
-            <h3></h3>
-            <!-- content -->
-            <p>
-
-            </p>
+            Made with ❤️ by <a href="https://github.com/nummbee01" target="_blank">Binam (@nummbee01)</a> &middot; For Hack Club Explorables Challenge 2026-27
         </footer>
     </main>
-</body>
-</html>
