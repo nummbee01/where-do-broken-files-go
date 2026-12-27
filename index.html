@@ -1,632 +1,632 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>cheeseOS 🧀</title>
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&display=swap">
-	<style>
-		:root {
-			--paper: #fbf7ed;
-			--paper2: #fffdf8;
-			--paper3: #f1eadb;
-			--ink: #29251f;
-			--muted: #655d50;
-			--line: #d8cbb5;
-			--cheese: #efb82f;
-			--cheese-dark: #805400;
-			--tomato: #a93e2b;
-			--blue: #286a83;
-			--blue-light: #dceef2;
-			--green: #386b48;
-			--green-light: #e1efe2;
-			--mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-		}
-
-		* {
-			box-sizing: border-box;
-		}
-
-		html {
-			scroll-behavior: smooth;
-		}
-
-		body {
-			margin: 0;
-			background: var(--paper);
-			color: var(--ink);
-			font:
-				17px/1.58 system-ui,
-				-apple-system,
-				"Segoe UI",
-				sans-serif;
-		}
-
-		/* The browser’s default [hidden] rule can be overridden by other display rules.
-		   This rule makes sure hidden interface panels really stay hidden. */
-		[hidden] {
-			display: none !important;
-		}
-
-		main {
-			max-width: 820px;
-			margin: 0 auto;
-			padding: 0 20px 100px;
-		}
-
-		h1,
-		h2 {
-			font-family:
-				"Cherry Bomb One", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
-			font-weight: 400;
-			line-height: 1.14;
-			letter-spacing: -0.02em;
-		}
-
-		h1 {
-			font-size: clamp(38px, 8vw, 66px);
-			margin: 0 0 16px;
-		}
-
-		h2 {
-			font-size: clamp(25px, 5vw, 36px);
-			margin: 0 0 10px;
-		}
-
-		h3 {
-			font-size: 19px;
-			margin: 16px 0 8px;
-		}
-
-		p {
-			margin: 0 0 13px;
-		}
-
-		.intro {
-			color: var(--muted);
-			font-size: 18px;
-		}
-
-		.muted {
-			color: var(--muted);
-		}
-
-		.small-title {
-			margin: 0 0 8px;
-			color: var(--tomato);
-			font: 800 12px/1.4 var(--mono);
-			letter-spacing: 0.13em;
-			text-transform: uppercase;
-		}
-
-		.section {
-			margin-top: 64px;
-			padding-top: 34px;
-			border-top: 2px dashed var(--line);
-			scroll-margin-top: 78px;
-		}
-
-		.card {
-			margin: 17px 0;
-			padding: 19px;
-			border: 2px solid var(--ink);
-			border-radius: 18px;
-			background: var(--paper2);
-			box-shadow: 5px 5px 0 var(--ink);
-		}
-
-		.card.tint {
-			background: #fff6d9;
-		}
-
-		.card.green {
-			background: var(--green-light);
-		}
-
-		.callout {
-			padding: 12px 14px;
-			border-left: 5px solid var(--cheese-dark);
-			border-radius: 8px;
-			background: #fff6d9;
-		}
-
-		.row {
-			display: flex;
-			flex-wrap: wrap;
-			gap: 10px;
-			margin: 14px 0;
-		}
-
-		.grid3 {
-			display: grid;
-			grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-			gap: 14px;
-		}
-
-		.grid3 .card {
-			margin: 0;
-		}
-
-		button {
-			font: inherit;
-			font-weight: 700;
-			min-height: 44px;
-			padding: 10px 15px;
-			border: 2px solid var(--ink);
-			border-radius: 12px;
-			color: var(--ink);
-			background: var(--paper2);
-			cursor: pointer;
-			box-shadow: 0 3px 0 var(--ink);
-			transition:
-				transform 0.12s,
-				box-shadow 0.12s;
-		}
-
-		button:hover {
-			background: #fff;
-		}
-
-		button:active {
-			transform: translateY(3px);
-			box-shadow: none;
-		}
-
-		button:disabled {
-			opacity: 0.5;
-			cursor: not-allowed;
-		}
-
-		button.primary {
-			background: var(--cheese);
-		}
-
-		button.soft {
-			background: var(--paper3);
-		}
-
-		button.tab.on {
-			background: var(--blue-light);
-			border-color: var(--blue);
-		}
-
-		:focus-visible {
-			outline: 3px solid var(--blue);
-			outline-offset: 3px;
-		}
-
-		input[type="range"] {
-			width: 100%;
-			min-height: 42px;
-			accent-color: var(--tomato);
-			cursor: pointer;
-		}
-
-		#hud {
-			position: sticky;
-			top: 0;
-			z-index: 50;
-			display: flex;
-			align-items: center;
-			gap: 10px;
-			padding: 8px 16px;
-			background: rgba(255, 253, 248, 0.96);
-			border-bottom: 2px solid var(--ink);
-			font: 700 12px var(--mono);
-			white-space: nowrap;
-		}
-
-		#hud .brand {
-			font: 700 21px system-ui;
-			color: #6f4a00;
-		}
-
-		.track {
-			flex: 1;
-			min-width: 30px;
-			height: 11px;
-			border: 1px solid var(--ink);
-			border-radius: 20px;
-			overflow: hidden;
-			background: var(--paper3);
-		}
-
-		#xpFill {
-			display: block;
-			width: 0;
-			height: 100%;
-			background: linear-gradient(90deg, #e8a81c, #ef7d31);
-			transition: width 0.35s;
-		}
-
-		#snd,
-		#sound {
-			min-height: 34px;
-			padding: 2px 8px;
-			box-shadow: none;
-		}
-
-		@media (max-width: 520px) {
-			#lv,
-			#badgeCount {
-				display: none;
-			}
-		}
-
-		#toast {
-			position: fixed;
-			left: 50%;
-			bottom: 18px;
-			transform: translate(-50%, 40px);
-			opacity: 0;
-			background: var(--ink);
-			color: #fff;
-			padding: 10px 16px;
-			border-radius: 12px;
-			font-weight: 700;
-			transition: 0.25s;
-			z-index: 60;
-			max-width: 90%;
-		}
-
-		#toast.show {
-			transform: translate(-50%, 0);
-			opacity: 1;
-		}
-
-		.file-path {
-			display: flex;
-			flex-wrap: wrap;
-			align-items: center;
-			gap: 8px;
-			font: 700 11px var(--mono);
-		}
-
-		.file-path span {
-			padding: 7px 10px;
-			border: 1px solid var(--line);
-			border-radius: 9px;
-			background: #fff;
-		}
-
-		.choices {
-			display: grid;
-			gap: 10px;
-			margin: 14px 0;
-		}
-
-		.choices button {
-			text-align: left;
-			min-height: 56px;
-			border-width: 2px;
-		}
-
-		.choices .answer-label {
-			display: block;
-			margin-top: 2px;
-			font: 800 12px var(--mono);
-			text-transform: uppercase;
-		}
-
-		.choices .picked {
-			outline: none;
-		}
-
-		.reveal {
-			margin-top: 14px;
-			padding: 14px 16px;
-			border: 3px dotted var(--tomato);
-			border-radius: 12px;
-			background: #fff8ef;
-		}
-
-		.file-info {
-			padding: 12px;
-			margin: 12px 0;
-			border: 2px solid var(--ink);
-			border-radius: 12px;
-			background: #fff;
-			overflow-x: auto;
-		}
-
-		.file-info b {
-			display: block;
-			margin-top: 6px;
-			font: 700 12px var(--mono);
-			color: var(--muted);
-		}
-
-		.file-info pre {
-			margin: 4px 0 0;
-			font: 14px var(--mono);
-			white-space: pre-wrap;
-		}
-
-		.block-tile {
-			display: inline-grid;
-			place-items: center;
-			width: 58px;
-			height: 46px;
-			margin-right: 6px;
-			padding: 0;
-			border: 2px solid var(--ink);
-			border-radius: 9px;
-			box-shadow: none;
-			font: 700 12px var(--mono);
-		}
-
-		.block-tile.live {
-			background: var(--cheese);
-		}
-
-		.block-tile.ghost {
-			background: var(--blue-light);
-			border: 2px dashed var(--blue);
-			font-size: 19px;
-		}
-
-		.block-tile.wiped {
-			background: var(--paper3);
-			border: 2px dotted var(--muted);
-			color: var(--muted);
-		}
-
-		.block-tile.reused {
-			background: var(--green-light);
-			border-color: var(--green);
-		}
-
-		.filebox {
-			padding: 14px;
-			margin-bottom: 12px;
-			border: 2px solid var(--ink);
-			border-radius: 12px;
-			background: #fff;
-			font-weight: 800;
-		}
-
-		.stops {
-			display: grid;
-			grid-template-columns: repeat(4, 1fr);
-			gap: 6px;
-			margin-bottom: 6px;
-		}
-
-		.stops button {
-			min-height: 36px;
-			padding: 4px;
-			font-size: 12px;
-			box-shadow: none;
-		}
-
-		.desktop {
-			min-height: 100px;
-			padding: 12px;
-			display: flex;
-			flex-wrap: wrap;
-			gap: 10px;
-			align-items: flex-start;
-			border: 2px solid var(--ink);
-			border-radius: 12px;
-			background: var(--blue-light);
-		}
-
-		.file-icon {
-			width: 100px;
-			padding: 8px 4px;
-			font-size: 13px;
-			word-break: break-all;
-			box-shadow: none;
-		}
-
-		.file-icon span {
-			display: block;
-			font-size: 30px;
-		}
-
-		.file-icon.selected {
-			background: var(--cheese);
-		}
-
-		.file-icon.broken {
-			border-style: dashed;
-			color: var(--tomato);
-		}
-
-		.bin {
-			margin-top: 10px;
-			padding: 14px;
-			border: 2px dashed var(--tomato);
-			border-radius: 12px;
-			background: #fff8ef;
-			font-weight: 700;
-		}
-
-		.status-box {
-			min-height: 5em;
-			padding: 10px 14px;
-			border-left: 5px solid var(--blue);
-			border-radius: 6px;
-			background: var(--blue-light);
-		}
-
-		.viewer {
-			margin-top: 12px;
-			border: 2px solid var(--ink);
-			border-radius: 12px;
-			background: #fff;
-			overflow: hidden;
-		}
-
-		.viewer header {
-			padding: 6px 12px;
-			border-bottom: 2px solid var(--ink);
-			background: var(--cheese);
-			font-weight: 800;
-		}
-
-		.viewer pre {
-			margin: 0;
-			padding: 12px;
-			white-space: pre-wrap;
-			font: 15px var(--mono);
-		}
-
-		.disk {
-			display: grid;
-			grid-template-columns: repeat(8, 1fr);
-			gap: 5px;
-		}
-
-		.disk-block {
-			aspect-ratio: 1;
-			display: grid;
-			place-items: center;
-			border: 2px solid var(--ink);
-			border-radius: 8px;
-			font: 700 12px var(--mono);
-		}
-
-		.disk-block.free {
-			border: 2px dotted var(--line);
-			color: var(--muted);
-		}
-
-		.disk-block.ghost {
-			background: transparent;
-			border-style: dashed;
-			font-size: 16px;
-		}
-
-		#toc {
-			margin: 0;
-			padding-left: 20px;
-			font: 14px var(--mono);
-		}
-
-		#bitOut {
-			margin: 6px 0;
-			text-align: center;
-			font: 800 30px var(--mono);
-			overflow-x: auto;
-		}
-
-		#bitLab {
-			display: flex;
-			gap: 4px;
-			justify-content: center;
-			overflow-x: auto;
-			padding: 4px;
-		}
-
-		.bit-column {
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-			gap: 3px;
-		}
-
-		.letter {
-			height: 34px;
-			font: 800 22px var(--mono);
-		}
-
-		.number {
-			font: 11px var(--mono);
-			color: var(--muted);
-		}
-
-		.bit {
-			width: 28px;
-			min-height: 28px;
-			padding: 0;
-			font: 700 13px var(--mono);
-			box-shadow: none;
-		}
-
-		.bit.on {
-			background: var(--cheese);
-		}
-
-		#qText {
-			font-size: 22px;
-			font-weight: 800;
-			line-height: 1.3;
-		}
-
-		#shelf {
-			display: grid;
-			gap: 8px;
-			margin: 0;
-			padding: 0;
-			list-style: none;
-		}
-
-		#shelf li {
-			padding: 10px 12px;
-			border: 2px solid var(--line);
-			border-radius: 10px;
-		}
-
-		#shelf li.unlocked {
-			border-color: var(--ink);
-			background: #fff6d9;
-		}
-
-		.report div {
-			display: flex;
-			justify-content: space-between;
-			gap: 12px;
-			padding: 6px 0;
-			border-bottom: 1px dashed var(--line);
-		}
-
-		footer {
-			margin-top: 70px;
-			padding-top: 24px;
-			border-top: 2px solid var(--ink);
-		}
-
-		footer a {
-			color: var(--blue);
-		}
-
-		@media (prefers-reduced-motion: reduce) {
-			* {
-				transition: none !important;
-			}
-			html {
-				scroll-behavior: auto;
-			}
-		}
-
-		.disk-block.wiped {
-			background: var(--paper3);
-			border: 2px dotted var(--muted);
-			color: var(--muted);
-		}
-
-		.byte-grid {
-			display: grid;
-			grid-template-columns: repeat(8, 1fr);
-			gap: 4px;
-			max-width: 380px;
-			margin: 12px 0;
-		}
-
-		.byte {
-			min-height: 0;
-			padding: 6px 0;
-			font: 700 14px var(--mono);
-			box-shadow: none;
-			border-width: 1px;
-		}
-
-		.byte.highlighted {
-			background: var(--cheese);
-		}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cheeseOS 🧀</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&display=swap">
+    <style>
+        :root {
+            --paper: #fbf7ed;
+            --paper2: #fffdf8;
+            --paper3: #f1eadb;
+            --ink: #29251f;
+            --muted: #655d50;
+            --line: #d8cbb5;
+            --cheese: #efb82f;
+            --cheese-dark: #805400;
+            --tomato: #a93e2b;
+            --blue: #286a83;
+            --blue-light: #dceef2;
+            --green: #386b48;
+            --green-light: #e1efe2;
+            --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font:
+                17px/1.58 system-ui,
+                -apple-system,
+                "Segoe UI",
+                sans-serif;
+        }
+
+        /* The browser’s default [hidden] rule can be overridden by other display rules.
+           This rule makes sure hidden interface panels really stay hidden. */
+        [hidden] {
+            display: none !important;
+        }
+
+        main {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 20px 100px;
+        }
+
+        h1,
+        h2 {
+            font-family:
+                "Cherry Bomb One", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+            font-weight: 400;
+            line-height: 1.14;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: clamp(38px, 8vw, 66px);
+            margin: 0 0 16px;
+        }
+
+        h2 {
+            font-size: clamp(25px, 5vw, 36px);
+            margin: 0 0 10px;
+        }
+
+        h3 {
+            font-size: 19px;
+            margin: 16px 0 8px;
+        }
+
+        p {
+            margin: 0 0 13px;
+        }
+
+        .intro {
+            color: var(--muted);
+            font-size: 18px;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .small-title {
+            margin: 0 0 8px;
+            color: var(--tomato);
+            font: 800 12px/1.4 var(--mono);
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+        }
+
+        .section {
+            margin-top: 64px;
+            padding-top: 34px;
+            border-top: 2px dashed var(--line);
+            scroll-margin-top: 78px;
+        }
+
+        .card {
+            margin: 17px 0;
+            padding: 19px;
+            border: 2px solid var(--ink);
+            border-radius: 18px;
+            background: var(--paper2);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .card.tint {
+            background: #fff6d9;
+        }
+
+        .card.green {
+            background: var(--green-light);
+        }
+
+        .callout {
+            padding: 12px 14px;
+            border-left: 5px solid var(--cheese-dark);
+            border-radius: 8px;
+            background: #fff6d9;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 14px 0;
+        }
+
+        .grid3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 14px;
+        }
+
+        .grid3 .card {
+            margin: 0;
+        }
+
+        button {
+            font: inherit;
+            font-weight: 700;
+            min-height: 44px;
+            padding: 10px 15px;
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            color: var(--ink);
+            background: var(--paper2);
+            cursor: pointer;
+            box-shadow: 0 3px 0 var(--ink);
+            transition:
+                transform 0.12s,
+                box-shadow 0.12s;
+        }
+
+        button:hover {
+            background: #fff;
+        }
+
+        button:active {
+            transform: translateY(3px);
+            box-shadow: none;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        button.primary {
+            background: var(--cheese);
+        }
+
+        button.soft {
+            background: var(--paper3);
+        }
+
+        button.tab.on {
+            background: var(--blue-light);
+            border-color: var(--blue);
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 3px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            min-height: 42px;
+            accent-color: var(--tomato);
+            cursor: pointer;
+        }
+
+        #hud {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px;
+            background: rgba(255, 253, 248, 0.96);
+            border-bottom: 2px solid var(--ink);
+            font: 700 12px var(--mono);
+            white-space: nowrap;
+        }
+
+        #hud .brand {
+            font: 700 21px system-ui;
+            color: #6f4a00;
+        }
+
+        .track {
+            flex: 1;
+            min-width: 30px;
+            height: 11px;
+            border: 1px solid var(--ink);
+            border-radius: 20px;
+            overflow: hidden;
+            background: var(--paper3);
+        }
+
+        #xpFill {
+            display: block;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #e8a81c, #ef7d31);
+            transition: width 0.35s;
+        }
+
+        #snd,
+        #sound {
+            min-height: 34px;
+            padding: 2px 8px;
+            box-shadow: none;
+        }
+
+        @media (max-width: 520px) {
+            #lv,
+            #badgeCount {
+                display: none;
+            }
+        }
+
+        #toast {
+            position: fixed;
+            left: 50%;
+            bottom: 18px;
+            transform: translate(-50%, 40px);
+            opacity: 0;
+            background: var(--ink);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            transition: 0.25s;
+            z-index: 60;
+            max-width: 90%;
+        }
+
+        #toast.show {
+            transform: translate(-50%, 0);
+            opacity: 1;
+        }
+
+        .file-path {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            font: 700 11px var(--mono);
+        }
+
+        .file-path span {
+            padding: 7px 10px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            background: #fff;
+        }
+
+        .choices {
+            display: grid;
+            gap: 10px;
+            margin: 14px 0;
+        }
+
+        .choices button {
+            text-align: left;
+            min-height: 56px;
+            border-width: 2px;
+        }
+
+        .choices .answer-label {
+            display: block;
+            margin-top: 2px;
+            font: 800 12px var(--mono);
+            text-transform: uppercase;
+        }
+
+        .choices .picked {
+            outline: none;
+        }
+
+        .reveal {
+            margin-top: 14px;
+            padding: 14px 16px;
+            border: 3px dotted var(--tomato);
+            border-radius: 12px;
+            background: #fff8ef;
+        }
+
+        .file-info {
+            padding: 12px;
+            margin: 12px 0;
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            background: #fff;
+            overflow-x: auto;
+        }
+
+        .file-info b {
+            display: block;
+            margin-top: 6px;
+            font: 700 12px var(--mono);
+            color: var(--muted);
+        }
+
+        .file-info pre {
+            margin: 4px 0 0;
+            font: 14px var(--mono);
+            white-space: pre-wrap;
+        }
+
+        .block-tile {
+            display: inline-grid;
+            place-items: center;
+            width: 58px;
+            height: 46px;
+            margin-right: 6px;
+            padding: 0;
+            border: 2px solid var(--ink);
+            border-radius: 9px;
+            box-shadow: none;
+            font: 700 12px var(--mono);
+        }
+
+        .block-tile.live {
+            background: var(--cheese);
+        }
+
+        .block-tile.ghost {
+            background: var(--blue-light);
+            border: 2px dashed var(--blue);
+            font-size: 19px;
+        }
+
+        .block-tile.wiped {
+            background: var(--paper3);
+            border: 2px dotted var(--muted);
+            color: var(--muted);
+        }
+
+        .block-tile.reused {
+            background: var(--green-light);
+            border-color: var(--green);
+        }
+
+        .filebox {
+            padding: 14px;
+            margin-bottom: 12px;
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            background: #fff;
+            font-weight: 800;
+        }
+
+        .stops {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .stops button {
+            min-height: 36px;
+            padding: 4px;
+            font-size: 12px;
+            box-shadow: none;
+        }
+
+        .desktop {
+            min-height: 100px;
+            padding: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: flex-start;
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            background: var(--blue-light);
+        }
+
+        .file-icon {
+            width: 100px;
+            padding: 8px 4px;
+            font-size: 13px;
+            word-break: break-all;
+            box-shadow: none;
+        }
+
+        .file-icon span {
+            display: block;
+            font-size: 30px;
+        }
+
+        .file-icon.selected {
+            background: var(--cheese);
+        }
+
+        .file-icon.broken {
+            border-style: dashed;
+            color: var(--tomato);
+        }
+
+        .bin {
+            margin-top: 10px;
+            padding: 14px;
+            border: 2px dashed var(--tomato);
+            border-radius: 12px;
+            background: #fff8ef;
+            font-weight: 700;
+        }
+
+        .status-box {
+            min-height: 5em;
+            padding: 10px 14px;
+            border-left: 5px solid var(--blue);
+            border-radius: 6px;
+            background: var(--blue-light);
+        }
+
+        .viewer {
+            margin-top: 12px;
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            background: #fff;
+            overflow: hidden;
+        }
+
+        .viewer header {
+            padding: 6px 12px;
+            border-bottom: 2px solid var(--ink);
+            background: var(--cheese);
+            font-weight: 800;
+        }
+
+        .viewer pre {
+            margin: 0;
+            padding: 12px;
+            white-space: pre-wrap;
+            font: 15px var(--mono);
+        }
+
+        .disk {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 5px;
+        }
+
+        .disk-block {
+            aspect-ratio: 1;
+            display: grid;
+            place-items: center;
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            font: 700 12px var(--mono);
+        }
+
+        .disk-block.free {
+            border: 2px dotted var(--line);
+            color: var(--muted);
+        }
+
+        .disk-block.ghost {
+            background: transparent;
+            border-style: dashed;
+            font-size: 16px;
+        }
+
+        #toc {
+            margin: 0;
+            padding-left: 20px;
+            font: 14px var(--mono);
+        }
+
+        #bitOut {
+            margin: 6px 0;
+            text-align: center;
+            font: 800 30px var(--mono);
+            overflow-x: auto;
+        }
+
+        #bitLab {
+            display: flex;
+            gap: 4px;
+            justify-content: center;
+            overflow-x: auto;
+            padding: 4px;
+        }
+
+        .bit-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .letter {
+            height: 34px;
+            font: 800 22px var(--mono);
+        }
+
+        .number {
+            font: 11px var(--mono);
+            color: var(--muted);
+        }
+
+        .bit {
+            width: 28px;
+            min-height: 28px;
+            padding: 0;
+            font: 700 13px var(--mono);
+            box-shadow: none;
+        }
+
+        .bit.on {
+            background: var(--cheese);
+        }
+
+        #qText {
+            font-size: 22px;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        #shelf {
+            display: grid;
+            gap: 8px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        #shelf li {
+            padding: 10px 12px;
+            border: 2px solid var(--line);
+            border-radius: 10px;
+        }
+
+        #shelf li.unlocked {
+            border-color: var(--ink);
+            background: #fff6d9;
+        }
+
+        .report div {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 6px 0;
+            border-bottom: 1px dashed var(--line);
+        }
+
+        footer {
+            margin-top: 70px;
+            padding-top: 24px;
+            border-top: 2px solid var(--ink);
+        }
+
+        footer a {
+            color: var(--blue);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+            }
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        .disk-block.wiped {
+            background: var(--paper3);
+            border: 2px dotted var(--muted);
+            color: var(--muted);
+        }
+
+        .byte-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 4px;
+            max-width: 380px;
+            margin: 12px 0;
+        }
+
+        .byte {
+            min-height: 0;
+            padding: 6px 0;
+            font: 700 14px var(--mono);
+            box-shadow: none;
+            border-width: 1px;
+        }
+
+        .byte.highlighted {
+            background: var(--cheese);
+        }
 
         .scene-panel {
             margin-top: 22px;
@@ -957,7 +957,7 @@
             </p>
             <div class="card tint">
                 <h2>🧀 Meet cheeseOS</h2>
-                 
+
                 <p>
                     Like macOS, cheeseOS is the fictional computer built for this lab.. <i>because Mac and Cheese ykyk</i>.
                     It has a desktop, files, folders, and a storage drive. It's trash or recycle bin is called the <strong>Cheese Bin</strong>.
@@ -1021,16 +1021,16 @@
         <!-- Level 1: Deletion dial -->
         <section class="section" id="dial">
             <p class="small-title">Level 1 &middot; 50 shades of deletion</p>
-                <h2>"Delete" is not one event.</h2>
-                <p class="intro">
-                    When you delete a file, it goes through several phases before it is permanently gone. 
-                </p>
-                <p>
-                    Choose the type of storage device you want to explore, then move the slider to see what happens to a file as it is deleted.
-                </p>
-                <p class="muted">
-                   Move the slider to see the phases of deletion.
-                </p>
+            <h2>"Delete" is not one event.</h2>
+            <p class="intro">
+                When you delete a file, it goes through several phases before it is permanently gone.
+            </p>
+            <p>
+                Choose the type of storage device you want to explore, then move the slider to see what happens to a file as it is deleted.
+            </p>
+            <p class="muted">
+                Move the slider to see the phases of deletion.
+            </p>
             <div class="card">
                 <!-- interactive scene of deletion -->
             </div>
@@ -1048,7 +1048,7 @@
                 <p id="anaText"></p>
                 <div class="file-info"><pre id="anaDemo"></pre></div>
                 <!-- WRITE: one file can have two names (hard link) -->
-                <p class="callout"> 
+                <p class="callout">
                     Two files can point to the same data. This is called a <strong data-tip="Another directory that points to the same inode">hard link</strong>. Deleting one file does not remove the file's data as long as another hard link exists.
                 </p>
             </div>
@@ -1057,7 +1057,7 @@
         <!-- lvl 3: Desktop lab -->
         <section class="section" id="lab">
             <p class="small-title">Level 3 &middot; desktop lab</p>
-            <h2>Can you make <code>secrets.txt</code> disappear, but keep its contents?</h2>            
+            <h2>Can you make <code>secrets.txt</code> disappear, but keep its contents?</h2>
             <!-- WRITE: 24 blocks, the contents list, and the mission -->
             <p class="intro">Try playing with the desktop. You can also drag & drop the files onto the Cheese Bin.</p>
             <div class="card">
@@ -1116,7 +1116,7 @@
             <p class="small-title">Level 5 &middot; Carving</p>
             <h2>No filename? No problem!</h2>
             <p class="intro">
-                File carving is a recovery method that searches raw data for recognizable file signatures. It can work even when the original filename and filesystem record are missing. 
+                File carving is a recovery method that searches raw data for recognizable file signatures. It can work even when the original filename and filesystem record are missing.
                 Every files contains <strong data-tip="A unique signature that identifies the file type">magic bytes</strong> that can be used to identify the file type.
             </p>
             <p>
@@ -1138,7 +1138,7 @@
             <!-- WRITE: letters are numbers, numbers are 8 bits -->
             <p class="intro">
                 Every character is represented by a number. In this lab, each number is shown as eight binary digits. Changing a bit changes the number, which can change the character.
-                Here, every letter is binary representation of its <strong data-tip="American Standard Code for Information Interchange">ASCII</strong> value. Flipping each bit completely changes the letter. 
+                Here, every letter is binary representation of its <strong data-tip="American Standard Code for Information Interchange">ASCII</strong> value. Flipping each bit completely changes the letter.
             </p>
             <div class="card">
                 <!-- Character that the current bits spell -->
@@ -1209,3 +1209,1353 @@
             Made with ❤️ by <a href="https://github.com/nummbee01" target="_blank">Binam (@nummbee01)</a> &middot; For Hack Club Explorables Challenge 2026-27
         </footer>
     </main>
+
+    <script>
+
+        // browser reports mistakes in the console
+        "use strict";
+
+        // Helper Functions ------------------------------------------------------------------
+
+        const $ = id => document.getElementById(id);
+
+        const pad = n => String(n).padStart(2, "0"); // 5 -> 05
+
+        // Sound - beep
+        let soundOn = true;
+        let audioCtx = null;
+
+        function beep(freq = 600, length = 0.07) {
+            if (!soundOn) return;
+            try {
+                audioCtx = audioCtx || new AudioContext();
+                const osc = audioCtx.createOscillator();
+                const vol = audioCtx.createGain();
+                osc.frequency.value = freq;
+                vol.gain.value = 0.04;
+                osc.connect(vol);
+                vol.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + length);
+            } catch (e) {
+                // No sound
+            }
+        }
+
+        $("sound").onclick = function () {
+            soundOn = !soundOn;
+            this.textContent = soundOn ? "🔊" : "🔇";
+        };
+
+        // Toast messages
+        let toastTimer;
+
+        function toast(message) {
+            $("toast").textContent = message;
+            $("toast").classList.add("show");
+            // Cancel the previous timer
+            clearTimeout(toastTimer);
+            // Hide toast after 2500ms
+            toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2500);
+        }
+
+        // Session timer
+        const startTime = Date.now();
+
+        function clock() {
+            // Getting the settings because Date.now() is in milliseconds
+            const seconds = Math.floor((Date.now() - startTime) / 1000);
+            // Leftover seconds are seconds % 60, leftover minutes are seconds / 60
+            return pad(Math.floor(seconds / 60)) + ":" + pad(seconds % 60);
+        }
+        // Runs every second to update the timer
+        setInterval(function () {
+            $("timer").textContent = "⏱ " + clock();
+            $("repTime").textContent = clock();
+        }, 1000);
+
+        // HUD and XP -----------------------------------------------------------------
+
+        const LEVELS = [
+            [0, "Curious User"],
+            [40, "Tab Hoarder"],
+            [100, "Bin Regular"],
+            [180, "Disk Detective"],
+            [280, "Data Necromancer"]
+        ];
+
+        const BADGES = {
+            bin: ["The bin is a folder", "Send any file to the Cheese Bin."],
+            ghost: ["Ghost spotted", "Empty the bin and look at the disk."],
+            names: [
+                "Two names, one file",
+                "Give a file a 2nd name, then delete just one name."
+            ],
+            overwrite: ["Overwrite regret", "Save a new file after emptying the bin."],
+            rescue: ["Data necromancer", "Recover a deleted file completely."],
+            broken: ["Broken file born", "Recover a file that got partly overwritten."],
+            ssd: ["SSD plot twist", "Look at an SSD on the 'Bin emptied' stop."],
+            bit: ["Bit surgeon", "Turn hello world! into HELLO WORLD!"],
+            mission: ["Mission complete", "Solve the secret.txt mission."],
+            trim: ["Clean sweep", "On an SSD, empty the bin and send TRIM."],
+            carve: ["Photo carver", "Carve the hidden JPEG in Level 5."]
+        };
+
+        let xp = 0;
+        let lastShownXP = 0;
+        let xpCountFrame = 0;
+        const earned = {};
+
+        // Animate XP from previous to new
+        function countUpXP(element, from, to) {
+            if (!element) return;
+            cancelAnimationFrame(xpCountFrame);
+            const start = performance.now();
+            const duration = 420;
+            function tick(now) {
+                const progress = Math.min(1, (now - start) / duration);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const value = Math.round(from + (to - from) * eased);
+                element.textContent = value + " XP";
+                if (progress < 1) xpCountFrame = requestAnimationFrame(tick);
+            }
+            xpCountFrame = requestAnimationFrame(tick);
+        }
+
+        // Awards: One key = one-time XP
+        function gain(points, key, message) {
+            // Stops if XP is already awarded for this key
+            if (earned[key]) return;
+            earned[key] = true;
+            xp += points;
+            if (message) toast("+" + points + " XP · " + message);
+            replayFx($("xpNum"), "fx-pop");
+            if (key.startsWith("badge-")) cheeseBurst($("badgeCount"));
+            beep(880, 0.09);
+            paintHud();
+        }
+
+        function unlock(key) {
+            gain(20, "badge-" + key, "Badge: " + BADGES[key][0]);
+        }
+
+        // Update the HUD and final report
+        function paintHud() {
+            // Find the highest level reached
+            const level = LEVELS.findLastIndex(([needed]) => xp >= needed);
+            const low = LEVELS[level][0];
+
+            // Use a fallback threshold when at the highest level
+            const high = LEVELS[level + 1] ? LEVELS[level + 1][0] : low + 100;
+
+            $("lv").textContent = "LV " + (level + 1) + " " + LEVELS[level][1];
+            $("xpFill").style.width = Math.min(100, ((xp - low) / (high - low)) * 100) + "%";
+            countUpXP($("xpNum"), lastShownXP, xp);
+            lastShownXP = xp;
+
+            const keys = Object.keys(BADGES);
+            let got = 0;
+            for (const key of keys) {
+                if (earned["badge-" + key]) got++;
+            }
+            $("badgeCount").textContent = "🏅 " + got + "/" + keys.length;
+
+            // Update the final lab report
+            $("repTime").textContent = clock();
+            $("repXp").textContent = xp + " XP";
+            $("repMission").textContent = missionSolved ? "Solved" : "Not completed";
+            $("repBits").textContent = bitBest
+                ? "HELLO WORLD! in " + bitBest + " flips"
+                : "Not completed";
+            $("repQuiz").textContent = quiz.correct + " / " + QUIZ.length;
+            $("repStreak").textContent = quiz.best;
+
+            // Show unlocked badges and hints for the rest
+            let shelfHtml = "";
+            for (let i = 0; i < keys.length; i++) {
+                const badge = BADGES[keys[i]];
+                if (earned["badge-" + keys[i]]) {
+                    shelfHtml += `<li class="unlocked" style="--stagger:${i}">🏅 <b>${badge[0]}</b></li>`;
+                } else {
+                    shelfHtml += `<li class="muted" style="--stagger:${i}">🔒 <b>Hint:</b> ${badge[1]}</li>`;
+                }
+            }
+            $("shelf").innerHTML = shelfHtml;
+        }
+
+
+        // Prediction question ----------------------------------------------------------------
+
+        // 0 = least accurate, 1 = most accurate.
+        const HOOK = [
+            {
+                text: "The file's name from the Cheese Bin folder",
+                close: 1,
+                tag: "Closest",
+                reply: "This is the closest answer. Only the name is removed. The data is still there until it is overwritten."
+            },
+
+            {
+                text: "The whole disk forgets the file ever existed",
+                close: 0.6,
+                tag: "Half right",
+                reply: "" // Default explanation
+            },
+            {
+                text: "Every bit of the file is physically erased",
+                close: 0.25,
+                tag: "Mostly wrong",
+                reply: "Biggest myth. No. The data is still there until it is overwritten."
+            },
+            {
+                text: "A secret cloud backup takes over",
+                close: 0,
+                tag: "Totally wrong",
+                reply: "No silly goose! This is no harry potter story."
+            }
+        ];
+
+        let hookPicked = false;
+
+        for (let i = 0; i < HOOK.length; i++) {
+            const option = HOOK[i];
+            const button = document.createElement("button");
+            button.textContent = option.text;
+            button.classList.add("fx-tilt"); // CSS effect on hover
+            button.setAttribute("aria-pressed", "false"); // initial pressed state
+            button.onclick = function () {
+                pickHook(i);
+            };
+            $("hookChoices").appendChild(button);
+        }
+
+        // Reveal feedback for all  answers.
+        function pickHook(picked) {
+            if (hookPicked) return;
+            hookPicked = true;
+            const buttons = $("hookChoices").children;
+
+            for (let i = 0; i < HOOK.length; i++) {
+                const option = HOOK[i];
+                // HSL wheel color. 0 = red, 120 = green.
+                const hue = option.close * 120;
+                buttons[i].style.background = "hsl(" + hue + " 65% 82%)";
+                buttons[i].style.borderColor = "hsl(" + hue + " 55% 28%)";
+                buttons[i].innerHTML += '<span class="answer-label">' + option.tag + "</span>";
+                // Closest on top, farthest on bottom
+                buttons[i].style.order = Math.round((1 - option.close) * 10);
+            }
+            buttons[picked].classList.add("picked");
+            buttons[picked].setAttribute("aria-pressed", "true");
+
+            $("hookReveal").style.borderColor = "hsl(" + HOOK[picked].close * 120 + " 55% 35%)";
+            $("hookReply").textContent = HOOK[picked].reply;
+            $("hookReveal").hidden = false;
+            beep(600);
+            gain(10, "hook", "you made a prediction");
+        }
+
+        // Anatomy of a file ----------------------------------------------------------------
+
+        // each letter -> its number -> 8 zeros and ones
+        /* Show each character as its 8-bit binary representation. */
+        const toBinary = text =>
+            text
+                // split into single letters
+                .split("")
+                // letter to number, to binary, padded to 8 digits
+                .map(c => c.charCodeAt(0).toString(2).padStart(8, "0"))
+                .join(" ");
+
+        const ANATOMY = [
+            {
+                tab: "1. The name",
+                title: "Directory entry",
+                text: "A filename is contained inside a directory entry. This directory stores the filename and it's reference to an inode number. The inode number is used to locate the file's metadata and data blocks. The name itself is not stored in the inode.",
+                demo: "directory:\n  essay.txt  →  inode #42"
+            },
+            {
+                tab: "2. The inode",
+                title: "Inode",
+                text: "An inode is like an ID card for a file, which contains the file's metedata like size, owner, permissions and timestamps. It also contains the references to the data block where file's contents are stored.",
+                demo: "inode #42:\n  size: 9 bytes\n  owner: you\n  permissions: rw-r--r--\n  blocks: 04, 05, 06\n  hard links: 1"
+            },
+            {
+                tab: "3. The blocks",
+                title: "Data blocks",
+                text: "The data blocks store the actual data of the file. A single file can occupy multiple data blocks. The inode number references the data blocks where the file's contents are stored. These can be used reconstruct the file's original contents.",
+                demo:
+                    "block 04: " +
+                    toBinary("Hac") +
+                    "   (Hac)\nblock 05: " +
+                    toBinary("k C") +
+                    "   (k space C)\nblock 06: " +
+                    toBinary("lub") +
+                    "   (lub)"
+            }
+        ];
+
+        // Loop through the ANATOMY array
+        for (let i = 0; i < ANATOMY.length; i++) {
+            const layer = ANATOMY[i];
+            const button = document.createElement("button");
+            button.className = "tab soft";
+            button.textContent = layer.tab;
+            button.onclick = function () {
+                showLayer(i);
+                beep(500, 0.04);
+                gain(5, "layer-" + i, "explored a layer");
+            };
+            $("anaTabs").appendChild(button);
+        }
+
+        // Dispay the selected layer's title, text and demo and highlight the selected tab
+        function showLayer(i) {
+            const layer = ANATOMY[i];
+            $("anaTitle").textContent = layer.title;
+            $("anaText").textContent = layer.text;
+            $("anaDemo").textContent = layer.demo;
+            const tabs = $("anaTabs").children;
+            for (let k = 0; k < tabs.length; k++) {
+                tabs[k].classList.toggle("on", k === i);
+            }
+        }
+
+        // Desktop lab ----------------------------------------------------------------
+
+        // Default files
+        const STARTERS = [
+            {
+                name: "essay.doc",
+                icon: "📄",
+                blocks: [0, 1, 2],
+                text: "Never gonna give you up, never gonna let you down, never gonna run around and desert you."
+            },
+            {
+                name: "selfie.jpg",
+                icon: "🖼",
+                blocks: [3, 4, 5, 6],
+                text: "The photo is a JPEG image of you. Look at you smiling! So beautifulll!!"
+            },
+            {
+                name: "song.mp3",
+                icon: "🎵",
+                blocks: [7, 8, 9, 10, 11],
+                text: "♪ Where do broken hearts go? ♫"
+            },
+            {
+                name: "notes.txt",
+                icon: "📝",
+                blocks: [12, 13],
+                text: "Don't forget to be grateful for little things in life."
+            },
+            {
+                name: "secret.txt",
+                icon: "🧀",
+                blocks: [14, 15],
+                text: "If you want to give up, just give up tomorrow. It's just one more day of putting it off."
+            }
+        ];
+        const SECRET_ID = 4;
+        const HUES = [210, 330, 45, 140, 270, 170, 20, 300];
+
+        let files, names, disk;
+        let selected, nextNameId, newCount;
+        let missionSolved = false;
+
+        function say(message) {
+            $("narr").textContent = message;
+        }
+
+        function findName(id) {
+            for (const n of names) {
+                if (n.id === id) return n;
+            }
+            return undefined;
+        }
+
+        // Check whether a file still has a name
+        function isAlive(fileId) {
+            for (const n of names) {
+                if (n.file === fileId && n.where !== "gone") return true;
+            }
+            return false;
+        }
+
+        // Get the selected desktop entry
+        function pickedOnDesk() {
+            const n = findName(selected);
+            if (n && n.where === "desk") return n;
+            say("Click a file on the desktop first.");
+            return null;
+        }
+
+        // Reset the desktop lab
+        function resetLab() {
+            files = [];
+            names = [];
+            disk = Array(24).fill(null);
+            selected = null;
+            nextNameId = 0;
+            newCount = 0;
+            $("viewer").hidden = true;
+
+            for (let i = 0; i < STARTERS.length; i++) {
+                const starter = STARTERS[i];
+                const blocks = starter.blocks.slice();
+                files.push({
+                    id: i,
+                    name: starter.name,
+                    icon: starter.icon,
+                    blocks: blocks,
+                    original: blocks.slice(),
+                    text: starter.text,
+                    hue: HUES[i],
+                    broken: false,
+                    lost: false
+                });
+                names.push({ id: nextNameId++, file: i, label: starter.name, where: "desk" });
+                for (const block of starter.blocks) {
+                    disk[block] = { file: i, live: true };
+                }
+            }
+            say("Your computer is ready! Feel free to play around.");
+            paintLab();
+        }
+
+        // Check whether the secret file name is gone
+        function checkMission() {
+            let nameStillThere = false;
+            for (const n of names) {
+                if (n.file === SECRET_ID && n.label === "secret.txt" && n.where !== "gone") {
+                    nameStillThere = true;
+                    break;
+                }
+            }
+            const solvedNow = !nameStillThere && isAlive(SECRET_ID);
+            missionSolved = missionSolved || solvedNow;
+            $("missionStatus").textContent = solvedNow
+                ? "Mission solved! You deleted the name, but the file is still there."
+                : "Mission not solved yet.";
+            if (solvedNow) unlock("mission");
+        }
+
+        // Refresh the desktop, bin and disk
+        function paintLab() {
+            paintDesk();
+            paintBin();
+            paintDisk();
+            paintContents();
+            checkMission();
+            let recoverableGhost = false;
+            for (const file of files) {
+                if (isAlive(file.id) || file.lost) continue;
+                for (const block of file.blocks) {
+                    if (disk[block] && disk[block].file === file.id && !disk[block].wiped) {
+                        recoverableGhost = true;
+                        break;
+                    }
+                }
+                if (recoverableGhost) break;
+            }
+            $("btnRecover").classList.toggle("fx-pulse", recoverableGhost);
+            paintHud();
+        }
+
+        // Draw the files still on the desktop
+        // Keep filenames as text, not HTML
+        function paintDesk() {
+            $("desk").replaceChildren();
+            for (const n of names) {
+                if (n.where !== "desk") continue;
+                const file = files[n.file];
+                const button = document.createElement("button");
+                const picture = document.createElement("span");
+                picture.textContent = file.icon;
+                button.append(picture, n.label + (file.broken ? " (broken)" : ""));
+                button.className = "file-icon fx-tilt";
+                button.classList.toggle("broken", file.broken);
+                button.draggable = true;
+                button.dataset.id = n.id;
+                $("desk").append(button);
+            }
+            if (!$("desk").children.length) $("desk").textContent = "(empty desktop)";
+            paintSelection();
+        }
+
+        function paintSelection() {
+            const icons = $("desk").querySelectorAll(".file-icon");
+            for (const icon of icons) {
+                icon.classList.toggle("selected", Number(icon.dataset.id) === selected);
+            }
+        }
+
+        // One listener handles icons after each redraw
+        function pickIcon(e) {
+            const button = e.target.closest(".file-icon");
+            if (!button) return;
+            selected = Number(button.dataset.id);
+            paintSelection();
+            return button;
+        }
+        $("desk").onclick = e => {
+            if (pickIcon(e)) beep(500, 0.04);
+        };
+        $("desk").ondragstart = e => {
+            if (pickIcon(e)) e.dataTransfer.setData("text", "file");
+        };
+
+        function paintBin() {
+            const inBin = [];
+            for (const n of names) {
+                if (n.where === "bin") inBin.push(n.label);
+            }
+            $("binList").textContent = inBin.length ? "(" + inBin.join(", ") + ")" : "(empty)";
+        }
+
+        // Show each block's current state
+        function paintDisk() {
+            let html = "";
+            for (let i = 0; i < disk.length; i++) {
+                const block = disk[i];
+                if (!block) {
+                    html += `<div class="disk-block free">${i}</div>`;
+                    continue;
+                }
+                const file = files[block.file];
+                if (block.live) {
+                    html += `<div class="disk-block" style="background:hsl(${file.hue} 75% 78%)" title="${file.name}">${i}</div>`;
+                } else if (block.wiped) {
+                    html += `<div class="disk-block wiped" title="cleaned data of ${file.name}">✕</div>`;
+                } else {
+                    html += `<div class="disk-block ghost" style="border-color:hsl(${file.hue} 60% 35%)" title="ghost of ${file.name}">👻</div>`;
+                }
+            }
+            $("disk").innerHTML = html;
+        }
+
+        // Show each filename and its data blocks
+        function paintContents() {
+            let html = "";
+            for (const n of names) {
+                if (n.where === "gone") continue;
+                html += `<li>${n.label} → blocks ${files[n.file].blocks.join(", ")}${n.where === "bin" ? " (in bin)" : ""}</li>`;
+            }
+            $("toc").innerHTML = html || "<li>(nothing written down)</li>";
+        }
+
+        // Rebuild the file from its surviving blocks
+        function textOf(file) {
+            const chunk = Math.ceil(file.text.length / file.original.length);
+            let result = "";
+            for (let k = 0; k < file.original.length; k++) {
+                const block = file.original[k];
+                const piece = file.text.slice(k * chunk, (k + 1) * chunk);
+                result += file.blocks.includes(block) ? piece : "▒".repeat(piece.length);
+            }
+            return result;
+        }
+
+        // Move the selected name into the bin
+        function moveToBin() {
+            const n = pickedOnDesk();
+            if (!n) return;
+            n.where = "bin";
+            selected = null;
+            say("");
+            gain(10, "bin", "first trip to the bin");
+            unlock("bin");
+            paintLab();
+        }
+        $("btnTrash").onclick = moveToBin;
+        // Allow files to be dropped into the bin
+        $("bin").ondragover = e => e.preventDefault();
+        $("bin").ondrop = e => {
+            e.preventDefault();
+            moveToBin();
+        };
+
+        // Restore the names without changing the disk
+        $("btnUndo").onclick = function () {
+            for (const n of names) {
+                if (n.where === "bin") n.where = "desk";
+            }
+            say("Everything is back on the desktop. Like nothing ever happened...");
+            paintLab();
+        };
+
+        // Add a hard link to the selected file
+        $("btnLink").onclick = function () {
+            const n = pickedOnDesk();
+            if (!n) return;
+            let nameCount = 0;
+            for (const entry of names) {
+                if (entry.file === n.file && entry.where !== "gone") nameCount++;
+            }
+            if (nameCount >= 2) {
+                say("STOP IT! You don't need anymore.");
+                return;
+            }
+            names.push({
+                id: nextNameId++,
+                file: n.file,
+                label: files[n.file].name.replace(".", "_2nd."),
+                where: "desk"
+            });
+            say("");
+            gain(10, "link", "you made a second name");
+            paintLab();
+        };
+
+        // Open the selected file
+        $("btnOpen").onclick = function () {
+            const n = pickedOnDesk();
+            if (!n) return;
+            const f = files[n.file];
+            $("viewer").hidden = false;
+            $("viewerTitle").textContent =
+                n.label + (f.broken ? "  (broken: ▒ = missing blocks)" : "");
+            $("viewerText").textContent = textOf(f);
+            gain(5, "open", "you opened a file");
+        };
+
+        // Remove every name in the bin
+        $("btnEmpty").onclick = function () {
+            const inBin = names.filter(n => n.where === "bin");
+            if (!inBin.length) {
+                say("The bin is already empty.");
+                return;
+            }
+
+            for (const n of inBin) n.where = "gone";
+
+            const ghosted = new Set();
+            const kept = new Set();
+            for (const n of inBin) {
+                const f = files[n.file];
+                if (isAlive(f.id)) {
+                    kept.add(f.name);
+                } else if (!ghosted.has(f.name)) {
+                    ghosted.add(f.name);
+                    for (const block of f.blocks) {
+                        // Free the block without clearing its data
+                        disk[block].live = false;
+                    }
+                }
+            }
+
+            let message = "";
+            if (ghosted.size)
+                // No names left. Blocks are kept as ghosts until overwritten or wiped
+                message += [...ghosted].join(", ") + ". ";
+            if (kept.size)
+                // Another name exists, so keep the blocks live
+                message += [...kept].join(", ");
+            say(message);
+
+            beep(200, 0.15);
+            gain(20, "empty", "you emptied the bin");
+            if (ghosted.size) unlock("ghost");
+            if (kept.size) unlock("names");
+            paintLab();
+        };
+
+        // Write a new file into available blocks
+        $("btnSave").onclick = function () {
+            // Ghost blocks can be reused and overwritten
+            const available = [];
+            for (let i = 0; i < disk.length; i++) {
+                if (!disk[i] || !disk[i].live) available.push(i);
+            }
+            if (available.length < 3) {
+                say("Disk full!");
+                return;
+            }
+
+            const pick = available.slice(0, 3);
+            let ghostsHit = 0;
+            for (const block of pick) {
+                if (disk[block] && !disk[block].wiped) ghostsHit++;
+            }
+
+            newCount++;
+            const id = files.length;
+            const name = "new_" + newCount + ".txt";
+            files.push({
+                id: id,
+                name: name,
+                icon: "✨",
+                blocks: pick,
+                original: pick.slice(),
+                text: "New file. New bytes.",
+                hue: HUES[id % HUES.length],
+                broken: false,
+                lost: false
+            });
+            names.push({ id: nextNameId++, file: id, label: name, where: "desk" });
+            for (const block of pick) {
+                disk[block] = { file: id, live: true };
+            }
+
+            say("");
+            gain(15, "save", "you saved a new file");
+            if (ghostsHit) unlock("overwrite");
+            paintLab();
+        };
+
+        // Recover files whose names are gone
+        // Missing blocks leave gaps in recovered files
+        $("btnRecover").onclick = function () {
+            const recoverButton = $("btnRecover");
+            recoverButton.classList.remove("fx-pulse");
+            recoverButton.classList.add("fx-loading");
+            recoverButton.setAttribute("aria-busy", "true");
+            setTimeout(() => {
+                recoverButton.classList.remove("fx-loading");
+                recoverButton.removeAttribute("aria-busy");
+            }, 900);
+            $("disk").classList.add("fx-scan");
+            setTimeout(() => $("disk").classList.remove("fx-scan"), 1100);
+            replayFx(recoverButton, "fx-pop");
+            const candidates = [];
+            for (const f of files) {
+                if (!isAlive(f.id) && !f.lost) candidates.push(f);
+            }
+            if (!candidates.length) {
+                say("Nothing to recover. Delete a file and empty the bin first.");
+                return;
+            }
+
+            const report = [];
+            for (const f of candidates) {
+                const survivors = [];
+                for (const block of f.blocks) {
+                    if (disk[block] && disk[block].file === f.id && !disk[block].wiped) {
+                        survivors.push(block);
+                    }
+                }
+
+                if (!survivors.length) {
+                    f.lost = true;
+                    report.push(f.name + ": nothing left");
+                    continue;
+                }
+                if (survivors.length === f.blocks.length) {
+                    report.push(f.name + ": fully rescued");
+                    unlock("rescue");
+                } else {
+                    report.push(`${f.name}: only ${survivors.length} of ${f.blocks.length} slots survived, so it's a BROKEN FILE`);
+                    f.broken = true;
+                    f.blocks = survivors;
+                    unlock("broken");
+                }
+                for (const block of survivors) {
+                    disk[block].live = true;
+                }
+                names.push({ id: nextNameId++, file: f.id, label: f.name, where: "desk" });
+            }
+            say(report.join(". "));
+            paintLab();
+        };
+        $("btnReset").onclick = resetLab;
+
+        // TRIM lets the SSD clean blocks marked as unused
+        $("btnTrim").onclick = function () {
+            const ghosts = [];
+            for (const block of disk) {
+                if (block && !block.live && !block.wiped) ghosts.push(block);
+            }
+            for (const block of ghosts) block.wiped = true;
+            const n = ghosts.length;
+
+            if (!n) {
+                say("No ghosts to clean up yet. Please empty a file from the bin first.");
+                return;
+            }
+            say(
+                "TRIM sent: everything wiped clean" +
+                n +
+                " slot(s) right away. Now run the recovery tool."
+            );
+            beep(260, 0.1);
+            gain(10, "trim", "you sent TRIM");
+            unlock("trim");
+            paintLab();
+        };
+
+        // File carving ----------------------------------------------------------------
+
+        // Find the JPEG using its FF D8 and FF D9 markers
+
+        const RAW_LEN = 96,
+            PHOTO_AT = 29;
+        // Simulated raw disk data
+        const raw = [];
+        for (let i = 0; i < RAW_LEN; i++) {
+            raw.push((i * 37 + 11) % 250);
+        }
+        // FF D8 marks the start of a JPEG
+        const PHOTO = [0xff, 0xd8, 0xff, 0xe0];
+        for (let k = 0; k < 18; k++) PHOTO.push((k * 53 + 7) % 250);
+        // FF D9 marks the end of a JPEG
+        PHOTO.push(0xff, 0xd9);
+        for (let k = 0; k < PHOTO.length; k++) {
+            raw[PHOTO_AT + k] = PHOTO[k];
+        }
+
+        let carveStart = null,
+            carveEnd = null;
+        // Convert each byte to two-digit hex
+        const hex2 = v => v.toString(16).padStart(2, "0");
+
+        // Build the byte grid once
+        let hexHtml = "";
+        for (let i = 0; i < raw.length; i++) {
+            hexHtml += `<button class="byte" data-i="${i}">${hex2(raw[i])}</button>`;
+        }
+        $("hex").innerHTML = hexHtml;
+
+        // Highlight the selected byte range
+        function paintHex() {
+            const end = carveEnd ?? carveStart;
+            const bytes = $("hex").querySelectorAll(".byte");
+            for (let i = 0; i < bytes.length; i++) {
+                const highlighted = carveStart !== null && i >= carveStart && i <= end;
+                bytes[i].classList.toggle("highlighted", highlighted);
+            }
+        }
+
+        // Record the JPEG start and end bytes
+        $("hex").onclick = function (e) {
+            const b = e.target.closest(".byte");
+            if (!b) return;
+            const i = Number(b.dataset.i);
+            if (carveStart === null || carveEnd !== null) {
+                carveStart = i;
+                carveEnd = null;
+                $("carveMsg").textContent = "Start set. Now tap the last byte.";
+            } else if (i < carveStart) {
+                carveStart = i;
+                $("carveMsg").textContent = "Start moved. Now tap the last byte.";
+            } else {
+                carveEnd = i;
+                $("carveMsg").textContent = "Range set. Hit Carve it.";
+            }
+            beep(450, 0.04);
+            paintHex();
+        };
+
+        // Check whether the selected range contains the JPEG
+        $("btnCarve").onclick = function () {
+            const msg = $("carveMsg");
+            if (carveStart === null || carveEnd === null) {
+                msg.textContent = "Pick a start byte and an end byte first.";
+                return;
+            }
+            if (carveStart !== PHOTO_AT) {
+                msg.textContent = "That's not where a JPEG starts. Look for ff followed by d8.";
+                return;
+            }
+            if (carveEnd !== PHOTO_AT + PHOTO.length - 1) {
+                msg.textContent = "That's not where it ends. Look for ff followed by d9, and pick the d9.";
+                return;
+            }
+            msg.textContent =
+                "🖼 Carved! " +
+                (carveEnd - carveStart + 1) +
+                " bytes rebuilt into a photo.";
+            beep(900, 0.1);
+            gain(30, "carve-win", "photo carved");
+            unlock("carve");
+        };
+
+        $("btnCarveReset").onclick = function () {
+            carveStart = carveEnd = null;
+            $("carveMsg").textContent = "Tap the byte where the photo starts.";
+            paintHex();
+        };
+
+        // Bit lab ----------------------------------------------------------------
+
+        // Each character is an 8-bit ASCII value
+
+        const BIT_START = "hello world!";
+        const BIT_GOAL = "HELLO WORLD!";
+        let codes; // ASCII values for the text
+        let flipCount;
+        let bitBest = 0;
+
+        // Convert ASCII values back to characters
+        const toChar = code => (code > 31 && code < 127 ? String.fromCharCode(code) : "\ufffd");
+
+        // Build one set of bit buttons per character
+        function resetBits() {
+            codes = [];
+            for (const char of BIT_START) codes.push(char.charCodeAt(0));
+            flipCount = 0;
+
+            let html = "";
+            for (let i = 0; i < codes.length; i++) {
+                let buttons = "";
+                for (let bit = 7; bit >= 0; bit--) {
+                    buttons += `<button class="bit" data-letter="${i}" data-bit="${bit}"></button>`;
+                }
+                html += `<div class="bit-column"><div class="letter"></div>${buttons}<div class="number"></div></div>`;
+            }
+            $("bitLab").innerHTML = html;
+            paintBits();
+        }
+
+        // Update the bits and displayed text
+        function paintBits() {
+            const columns = $("bitLab").querySelectorAll(".bit-column");
+            for (let i = 0; i < columns.length; i++) {
+                const column = columns[i];
+                const code = codes[i];
+                column.querySelector(".letter").textContent = code === 32 ? "␣" : toChar(code);
+                column.querySelector(".number").textContent = code;
+                const bitButtons = column.querySelectorAll(".bit");
+                for (const button of bitButtons) {
+                    // Move the selected bit into the last position
+                    const on = (code >> Number(button.dataset.bit)) & 1;
+                    button.textContent = on;
+                    button.classList.toggle("on", on === 1);
+                }
+            }
+
+            let text = "";
+            for (const code of codes) text += toChar(code);
+            $("bitOut").textContent = text;
+            $("bitFlips").textContent = flipCount;
+
+            const won = text === BIT_GOAL;
+            if (won) replayFx($("bitOut"), "fx-pop");
+            $("bitWin").hidden = !won;
+            if (won) {
+                // Save the best score
+                bitBest = bitBest ? Math.min(bitBest, flipCount) : flipCount;
+                $("bitWin").textContent =
+                    "🎉 Fixed in " +
+                    flipCount +
+                    " flips (the minimum is 10, one per letter). A tiny change flipped every letter's case.";
+                gain(40, "bit-win", "HELLO WORLD! restored");
+                unlock("bit");
+            }
+        }
+
+        // Flip the selected bit
+        $("bitLab").onclick = function (e) {
+            const button = e.target.closest(".bit");
+            if (!button) return;
+            // XOR toggles the selected bit
+            const { letter, bit } = button.dataset;
+            codes[letter] ^= 1 << Number(bit);
+            flipCount++;
+            beep(400 + bit * 60, 0.04);
+            gain(10, "flip", "you flipped a bit");
+            paintBits();
+        };
+
+        // Reset the text to hello world!
+        $("bitReset").onclick = resetBits;
+
+        // Myth or fact? ----------------------------------------------------------------
+
+        // Each question includes its answer and explanation
+        const QUIZ = [
+            {
+                text: "Emptying the Cheese Bin instantly wipes the file's data.",
+                fact: false,
+                why: "It only erases the name, not the data. The blocks are marked as free, but the bytes remain until overwritten."
+            },
+            {
+                text: "The Cheese Bin is basically just a folder.",
+                fact: true,
+                why: "Yep. Moving a file there changes where it's listed, not what's listed (data)."
+            },
+            {
+                text: "Corrupted files get sent to a secret 'broken files' folder.",
+                fact: false,
+                why: "What even is a 'broken files' folder? The corrupted files are still there on the disk with missing blocks."
+            },
+            {
+                text: "Dragging a file to the bin gives you more free disk space.",
+                fact: false,
+                why: "The space only comes back after the bin is emptied."
+            },
+            {
+                text: "If a file has two names and you delete one, its data is gone.",
+                fact: false,
+                why: "The data stays until the LAST name is deleted."
+            },
+            {
+                text: "Changing ONE bit can change a letter in a file.",
+                fact: true,
+                why: "Like h to H. One flipped bit."
+            },
+            {
+                text: "Saving a new file can destroy a deleted file you wanted back.",
+                fact: true,
+                why: "New data may overwrite the ghost blocks of the deleted files, making recovery impossible."
+            },
+            {
+                text: "On an SSD, a deleted file always stays recoverable forever.",
+                fact: false,
+                why: "TRIM cleans up the ghost blocks, making recovery impossible."
+            },
+            {
+                text: "On Linux, a file can stay usable after its name is deleted, if a program still has it open.",
+                fact: true,
+                why: "The data is kept until the last program closes it. That's why unlink only removes a name."
+            },
+            {
+                text: "A recovery tool can sometimes rebuild a deleted photo even after its filename is gone.",
+                fact: true,
+                why: "It scans raw bytes for the file's signature, like ff d8 for a JPEG."
+            },
+            {
+                text: "Once new data overwritesa a block, a recovery tool can still get the old data back.",
+                fact: false,
+                why: "Overwritten means replaced. Only untouched ghost blocks can be recovered."
+            }
+        ];
+        // Track the question and streaks
+        const quiz = { index: 0, streak: 0, best: 0, correct: 0 };
+
+        // Show the question or the completion message
+        function paintQuiz() {
+            const finished = quiz.index >= QUIZ.length;
+            $("qStreak").textContent = quiz.streak;
+            $("qBtns").hidden = finished;
+            $("qWhy").hidden = true;
+            $("qNext").hidden = true;
+
+            if (finished) {
+                $("qText").textContent = `Lab complete: ${quiz.correct} / ${QUIZ.length} right. Check your report below.`;
+                return;
+            }
+            $("qText").textContent = QUIZ[quiz.index].text;
+        }
+
+        // choice is true for FACT and false for MYTH
+        function answerQuiz(choice) {
+            const q = QUIZ[quiz.index];
+            const correct = choice === q.fact;
+            if (correct) {
+                replayFx(choice ? $("qFact") : $("qMyth"), "fx-pop");
+                quiz.streak++;
+                quiz.correct++;
+                quiz.best = Math.max(quiz.best, quiz.streak);
+                gain(10, "quiz-" + quiz.index, "correct answer");
+                if (quiz.streak >= 3) gain(30, "streak3", "3 in a row");
+            } else {
+                replayFx(choice ? $("qFact") : $("qMyth"), "fx-shake");
+                quiz.streak = 0;
+            }
+            beep(correct ? 900 : 200, 0.1);
+            $("qStreak").textContent = quiz.streak;
+            $("qWhy").hidden = false;
+            $("qWhy").textContent = (correct ? "✓ Right. " : "✕ Not quite. ") + q.why;
+            $("qBtns").hidden = true;
+            $("qNext").hidden = false;
+            paintHud();
+        }
+        // Wire up the quiz buttons
+        $("qFact").onclick = () => answerQuiz(true);
+        $("qMyth").onclick = () => answerQuiz(false);
+        $("qNext").onclick = function () {
+            quiz.index++;
+            paintQuiz();
+        };
+
+        const INK = "#1d2030";
+        const GOLD = "#ffd166";
+        const BLUE = "#4cc3ff";
+        const PINK = "#e21b6b";
+        const GREY = "#dfe3ea";
+
+        function rect(x, y, width, height, fill, opacity = 1, dash = 0) {
+            return `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="12" fill="${fill}" stroke="${INK}" stroke-width="3" stroke-dasharray="${dash}" opacity="${opacity}"/>`;
+        }
+
+        function label(x, y, text, opacity = 1, size = 14) {
+            return `<text x="${x}" y="${y}" opacity="${opacity}" style="font-size:${size}px">${text}</text>`;
+        }
+
+        // Face moods: 2 happy, 1 asleep, 0 dizzy
+        const eyeShapes = ["M-3-3l6 6m0-6l-6 6", "M-4 0h8", "M0-3v5"];
+        const mouthShapes = ["M-7 4q7-7 14 0", "M-4 2h8", "M-7 0q7 8 14 0"];
+
+        function face(x, y, mood, opacity = 1) {
+            const eye = eyeShapes[mood];
+            const mouth = mouthShapes[mood];
+            return `<g opacity="${opacity}" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round">
+         <g style="transform:translate(${x - 10}px,${y}px)"><path d="${eye}"/></g><g style="transform:translate(${x + 10}px,${y}px)"><path d="${eye}"/></g>
+         <g style="transform:translate(${x}px,${y + 11}px)"><path d="${mouth}"/></g></g>`;
+        }
+
+        // Each scene draws SVG and returns its explanation
+        const SCENES = [
+            {
+                title: "Delete is not one event",
+                sliders: [["How far did you go?", 0, 3, 0, ["On desktop", "In bin", "Bin emptied", "Overwritten"]]],
+                picks: ["HDD", "SSD + TRIM"],
+                draw([v], p) {
+                    const wiped = p === 1 && v === 2;
+                    const gone = v > 1;
+                    const fileX = v === 1 ? 20 : 0;
+                    const fileY = v === 1 ? 70 : 0;
+                    const fileOpacity = gone ? 0 : 1;
+                    const blockColor = v === 3 ? PINK : wiped ? "#fff" : BLUE;
+                    const blockOpacity = gone && v < 3 ? 0.45 : 1;
+                    const blockDash = gone && v < 3 ? 8 : 0;
+                    const mood = v === 3 ? 2 : wiped ? 0 : gone ? 1 : 2;
+                    const words = ["pass", "word", "1234"];
+                    const captions = [
+                        "Named and safe",
+                        "Only the name moved",
+                        wiped ? "Blocks cleaned" : "Nameless, still there",
+                        "Someone else lives here"
+                    ];
+                    let art = label(100, 35, "1. Name") + label(390, 35, "2. Data on disk");
+                    art += `<g style="transform:translate(${fileX}px,${fileY}px)">`;
+                    art += rect(30, 60, 140, 50, GOLD, fileOpacity);
+                    art += label(100, 91, "secret.txt", fileOpacity) + "</g>";
+                    art += rect(40, 185, 120, 40, GREY, v === 1 ? 1 : 0.25);
+                    art += label(100, 210, "Cheese Bin");
+
+                    for (let i = 0; i < 3; i++) {
+                        const faceX = 277 + i * 115;
+                        art += `<g class="bob" style="animation-delay:${i * 0.3}s">`;
+                        art += rect(230 + i * 115, 75, 95, 95, blockColor, blockOpacity, blockDash);
+                        art += face(faceX, 110, mood);
+                        art += label(faceX, 157, v === 3 ? "new!" : wiped ? "0000" : words[i]);
+                        art += "</g>";
+                    }
+
+                    art += label(390, 215, captions[v], 1, 18);
+                    const notes = [
+                        "The file has a name and its data.",
+                        "The bin is just a folder. Nothing on disk changed.",
+                        p ? "TRIM told the SSD these blocks are junk. Recovery usually gets zeros." : "The name is gone. The data is asleep until something needs the space.",
+                        "New data took the blocks. The old contents are gone."
+                    ];
+                    return [art, notes[v]];
+                }
+            },
+            {
+                title: "What survives an overwrite?",
+                sliders: [["New data written", 0, 6, 0, ["Nothing", "Half", "Everything"]]],
+                picks: ["Text", "Photo", "Zip"],
+                draw([v], p) {
+                    const dead = p === 2 && v > 0;
+                    const msg = ["now I'm", "searching", "every", "lonely", "place", ""];
+                    const photoColors = ["#8fd3ff", "#a8defc", "#ffd166", "#ffb35c", "#5fbf6e", "#3f9e55"];
+                    let art = label(150, 30, "The disk") + label(455, 30, "What recovery gets");
+
+                    for (let i = 0; i < 6; i++) {
+                        const x = 40 + (i % 3) * 78;
+                        const y = 50 + Math.floor(i / 3) * 90;
+                        art += rect(x, y, 68, 70, i < v ? PINK : BLUE);
+                        art += face(x + 34, y + 28, i < v ? 2 : 1);
+                        art += label(x + 34, y + 60, i < v ? "new" : "old");
+                    }
+
+                    art += rect(330, 50, 250, 190, "#fff");
+                    for (let i = 0; i < 6; i++) {
+                        const x = 385 + (i % 2) * 140;
+                        const y = 95 + Math.floor(i / 2) * 45;
+                        art += label(x, y, i < v ? "▒▒▒▒" : msg[i], p === 0 ? 1 : 0, 20);
+                    }
+                    for (let i = 0; i < 6; i++) {
+                        const fill = i < v ? "#9aa0ac" : photoColors[i];
+                        art += `<rect x="345" y="${65 + i * 27}" width="220" height="27" fill="${fill}" opacity="${p === 1 ? 1 : 0}"/>`;
+                    }
+
+                    art += rect(420, 95, 70, 80, GOLD, p === 2 ? 1 : 0);
+                    art += face(455, 125, dead ? 0 : 2, p === 2 ? 1 : 0);
+                    art += label(455, 200, dead ? "Can't open" : "archive.zip", p === 2 ? 1 : 0, 18);
+
+                    const notes = [
+                        "Nothing overwritten yet, so everything comes back.",
+                        p === 0 ? "Text with holes is still partly readable." : p === 1 ? (v === 6 ? "Nothing of the photo is left." : "The photo is damaged: a band of it is lost.") : "Compressed data leans on earlier bytes. One hole can wreck much of it."
+                    ];
+                    return [art, notes[v === 0 ? 0 : 1]];
+                }
+            }
+        ];
+
+
+        // Interactive SVG scenes ----------------------------------------------------------------
+
+        // Update the existing SVG instead of rebuilding it
+        function morphScene(oldNode, newNode) {
+            for (const attr of newNode.attributes) {
+                if (oldNode.getAttribute(attr.name) !== attr.value) {
+                    oldNode.setAttribute(attr.name, attr.value);
+                }
+            }
+            if (!newNode.children.length) {
+                oldNode.textContent = newNode.textContent;
+                return;
+            }
+            for (let i = 0; i < newNode.children.length; i++) {
+                morphScene(oldNode.children[i], newNode.children[i]);
+            }
+        }
+
+        // Mount a scene with its controls and SVG
+        function mountScene(scene, host, onProgress) {
+            const panel = document.createElement("div");
+            panel.className = "scene-panel fx-scroll";
+
+            let sliders = "";
+            for (const [name, min, max, value, ends] of scene.sliders) {
+                let endLabels = "";
+                for (const end of ends) endLabels += `<span>${end}</span>`;
+                sliders += `
+                        <label>${name}<input class="scene-range" type="range" min="${min}" max="${max}" value="${value}" aria-label="${name}"></label>
+                        <div class="scene-ends">${endLabels}</div>
+                    `;
+            }
+
+            let picks = "";
+            for (let i = 0; i < scene.picks.length; i++) {
+                const name = scene.picks[i];
+                picks += `<button type="button" class="scene-pick ${i === 0 ? "on" : ""}" aria-pressed="${i === 0}">${name}</button>`;
+            }
+
+            panel.innerHTML = `<h4>${scene.title}</h4><div class="scene-controls">${sliders}<div class="scene-picks">${picks}</div></div><svg viewBox="0 0 600 260" role="img" aria-label="${scene.title}"></svg><p class="scene-note" aria-live="polite"></p>`;
+            host.append(panel);
+
+            const svg = panel.querySelector("svg");
+            const inputs = [...panel.querySelectorAll("input")];
+            const buttons = [...panel.querySelectorAll(".scene-pick")];
+            let pick = 0;
+
+            function readValues() {
+                const values = [];
+                for (const input of inputs) values.push(Number(input.value));
+                return values;
+            }
+
+            function draw() {
+                const [art, note] = scene.draw(readValues(), pick);
+                // Parse the SVG before updating the scene
+                const next = new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${art}</svg>`, "image/svg+xml").documentElement;
+                if (!svg.children.length) {
+                    svg.innerHTML = art;
+                } else {
+                    for (let i = 0; i < next.children.length; i++) {
+                        morphScene(svg.children[i], next.children[i]);
+                    }
+                }
+                panel.querySelector(".scene-note").textContent = note;
+            }
+
+            function syncProgress() {
+                onProgress(readValues(), pick);
+            }
+
+            for (const input of inputs) {
+                input.addEventListener("input", function () {
+                    draw();
+                    syncProgress();
+                });
+            }
+
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].addEventListener("click", function () {
+                    if (pick === i) return;
+                    for (const input of inputs) input.value = input.defaultValue;
+                    pick = i;
+                    for (let j = 0; j < buttons.length; j++) {
+                        buttons[j].classList.toggle("on", j === i);
+                        buttons[j].setAttribute("aria-pressed", String(j === i));
+                    }
+                    syncProgress();
+                    draw();
+                    beep(520, 0.04);
+                });
+            }
+
+            syncProgress();
+            draw();
+        }
+
+        // Mount both scenes
+        mountScene(SCENES[0], document.querySelector("#dial .card"), function (values, pick) {
+            const stop = Math.round(values[0]);
+            const ssd = pick === 1;
+            $("btnTrim").hidden = !ssd;
+            if (stop > 0) gain(5, "dial-" + stop, "explored deletion stage " + stop);
+            if (ssd && stop === 2) unlock("ssd");
+        });
+
+        mountScene(SCENES[1], document.querySelector("#frag .card"), function (values) {
+            if (values[0] > 0) gain(5, "frag", "explored partial overwriting");
+        });
+
+        // Visual effects ----------------------------------------------------------------
+
+        // Replay a CSS animation
+        function replayFx(element, className) {
+            if (!element) return;
+            element.classList.remove(className);
+            void element.offsetWidth;
+            element.classList.add(className);
+            element.addEventListener("animationend", () => element.classList.remove(className), { once: true });
+        }
+
+        // Scatter cheese particles around a badge
+        function cheeseBurst(target) {
+            if (!target) return;
+            const box = target.getBoundingClientRect();
+            const cx = box.left + box.width / 2;
+            const cy = box.top + box.height / 2;
+            for (let i = 0; i < 10; i++) {
+                const particle = document.createElement("span");
+                const angle = (Math.PI * 2 * i) / 10;
+                const distance = 28 + (i % 3) * 12;
+                particle.className = "fx-particle";
+                particle.textContent = "🧀";
+                particle.style.left = cx + "px";
+                particle.style.top = cy + "px";
+                particle.style.setProperty("--dx", Math.cos(angle) * distance + "px");
+                particle.style.setProperty("--dy", Math.sin(angle) * distance + "px");
+                particle.addEventListener("animationend", () => particle.remove(), { once: true });
+                document.body.append(particle);
+            }
+        }
+
+        // Reveal cards as they enter the viewport
+        const revealItems = document.querySelectorAll(".section .card, .scene-panel");
+        const revealObserver = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("fx-in");
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 }) : null;
+        for (const item of revealItems) {
+            item.classList.add("fx-scroll");
+            if (revealObserver) {
+                revealObserver.observe(item);
+            } else {
+                item.classList.add("fx-in");
+            }
+        }
+
+
+        // Initialize the lab --------------------------------------------
+        $("btnTrim").hidden = true;
+        showLayer(0);
+        resetLab();
+        paintHex();
+        resetBits();
+        paintQuiz();
+        paintHud();
+    </script>
+</body>
+</html>
