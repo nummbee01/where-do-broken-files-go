@@ -44,8 +44,6 @@
                 sans-serif;
         }
 
-        /* The browser’s default [hidden] rule can be overridden by other display rules.
-           This rule makes sure hidden interface panels really stay hidden. */
         [hidden] {
             display: none !important;
         }
@@ -995,7 +993,6 @@
         <section class="section" id="hook">
             <p class="small-title">Quick Question</p>
             <h2>What do you think happens when you delete a file from the Cheese Bin?</h2>
-            <!-- WRITE paragraph: Lock in a guess. After you pick, every answer lights up from red to green by how close it ... -->
             <p class="intro">
                 Pick the answer you think is closest. After you choose, compare your guess with what the filesystem actually does.
             </p>
@@ -1040,14 +1037,12 @@
         <section class="section" id="anatomy">
             <p class="small-title">Level 2 &middot; anatomy of a file</p>
             <h2>A filename != the file itself</h2>
-            <!-- WRITE: name, ID card and blocks; tap each layer -->
             <p class="intro">Tap each layer to explore</p>
             <div class="card">
                 <div id="anaTabs" class="row"></div>
                 <h3 id="anaTitle"></h3>
                 <p id="anaText"></p>
                 <div class="file-info"><pre id="anaDemo"></pre></div>
-                <!-- WRITE: one file can have two names (hard link) -->
                 <p class="callout">
                     Two files can point to the same data. This is called a <strong data-tip="Another directory that points to the same inode">hard link</strong>. Deleting one file does not remove the file's data as long as another hard link exists.
                 </p>
@@ -1058,7 +1053,6 @@
         <section class="section" id="lab">
             <p class="small-title">Level 3 &middot; desktop lab</p>
             <h2>Can you make <code>secrets.txt</code> disappear, but keep its contents?</h2>
-            <!-- WRITE: 24 blocks, the contents list, and the mission -->
             <p class="intro">Try playing with the desktop. You can also drag & drop the files onto the Cheese Bin.</p>
             <div class="card">
                 <p><b id="missionStatus"></b></p>
@@ -1086,7 +1080,6 @@
                     <header id="viewerTitle"></header>
                     <pre id="viewerText"></pre>
                 </div>
-                <!-- WRITE: heading for the disk -->
                 <h3></h3>
                 <!-- 24 blocks -->
                 <div id="disk" class="disk"></div>
@@ -1135,7 +1128,6 @@
         <section class="section" id="bits">
             <p class="small-title">Level 6 &middot; Bit Lab</p>
             <h2>A file is bytes, and every bytes are bits. Bits can flip.</h2>
-            <!-- WRITE: letters are numbers, numbers are 8 bits -->
             <p class="intro">
                 Every character is represented by a number. In this lab, each number is shown as eight binary digits. Changing a bit changes the number, which can change the character.
                 Here, every letter is binary representation of its <strong data-tip="American Standard Code for Information Interchange">ASCII</strong> value. Flipping each bit completely changes the letter.
@@ -1253,9 +1245,7 @@
         function toast(message) {
             $("toast").textContent = message;
             $("toast").classList.add("show");
-            // Cancel the previous timer
             clearTimeout(toastTimer);
-            // Hide toast after 2500ms
             toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2500);
         }
 
@@ -1268,7 +1258,6 @@
             // Leftover seconds are seconds % 60, leftover minutes are seconds / 60
             return pad(Math.floor(seconds / 60)) + ":" + pad(seconds % 60);
         }
-        // Runs every second to update the timer
         setInterval(function () {
             $("timer").textContent = "⏱ " + clock();
             $("repTime").textContent = clock();
@@ -1306,7 +1295,6 @@
         let xpCountFrame = 0;
         const earned = {};
 
-        // Animate XP from previous to new
         function countUpXP(element, from, to) {
             if (!element) return;
             cancelAnimationFrame(xpCountFrame);
@@ -1322,9 +1310,7 @@
             xpCountFrame = requestAnimationFrame(tick);
         }
 
-        // Awards: One key = one-time XP
         function gain(points, key, message) {
-            // Stops if XP is already awarded for this key
             if (earned[key]) return;
             earned[key] = true;
             xp += points;
@@ -1339,13 +1325,10 @@
             gain(20, "badge-" + key, "Badge: " + BADGES[key][0]);
         }
 
-        // Update the HUD and final report
         function paintHud() {
-            // Find the highest level reached
             const level = LEVELS.findLastIndex(([needed]) => xp >= needed);
             const low = LEVELS[level][0];
 
-            // Use a fallback threshold when at the highest level
             const high = LEVELS[level + 1] ? LEVELS[level + 1][0] : low + 100;
 
             $("lv").textContent = "LV " + (level + 1) + " " + LEVELS[level][1];
@@ -1360,7 +1343,6 @@
             }
             $("badgeCount").textContent = "🏅 " + got + "/" + keys.length;
 
-            // Update the final lab report
             $("repTime").textContent = clock();
             $("repXp").textContent = xp + " XP";
             $("repMission").textContent = missionSolved ? "Solved" : "Not completed";
@@ -1370,7 +1352,6 @@
             $("repQuiz").textContent = quiz.correct + " / " + QUIZ.length;
             $("repStreak").textContent = quiz.best;
 
-            // Show unlocked badges and hints for the rest
             let shelfHtml = "";
             for (let i = 0; i < keys.length; i++) {
                 const badge = BADGES[keys[i]];
@@ -1458,7 +1439,7 @@
         // Anatomy of a file ----------------------------------------------------------------
 
         // each letter -> its number -> 8 zeros and ones
-        /* Show each character as its 8-bit binary representation. */
+
         const toBinary = text =>
             text
                 // split into single letters
@@ -1574,7 +1555,6 @@
             return undefined;
         }
 
-        // Check whether a file still has a name
         function isAlive(fileId) {
             for (const n of names) {
                 if (n.file === fileId && n.where !== "gone") return true;
@@ -1582,7 +1562,6 @@
             return false;
         }
 
-        // Get the selected desktop entry
         function pickedOnDesk() {
             const n = findName(selected);
             if (n && n.where === "desk") return n;
@@ -1590,7 +1569,6 @@
             return null;
         }
 
-        // Reset the desktop lab
         function resetLab() {
             files = [];
             names = [];
@@ -1623,7 +1601,6 @@
             paintLab();
         }
 
-        // Check whether the secret file name is gone
         function checkMission() {
             let nameStillThere = false;
             for (const n of names) {
@@ -1640,7 +1617,6 @@
             if (solvedNow) unlock("mission");
         }
 
-        // Refresh the desktop, bin and disk
         function paintLab() {
             paintDesk();
             paintBin();
@@ -1662,7 +1638,6 @@
             paintHud();
         }
 
-        // Draw the files still on the desktop
         // Keep filenames as text, not HTML
         function paintDesk() {
             $("desk").replaceChildren();
@@ -1690,7 +1665,6 @@
             }
         }
 
-        // One listener handles icons after each redraw
         function pickIcon(e) {
             const button = e.target.closest(".file-icon");
             if (!button) return;
@@ -1713,7 +1687,6 @@
             $("binList").textContent = inBin.length ? "(" + inBin.join(", ") + ")" : "(empty)";
         }
 
-        // Show each block's current state
         function paintDisk() {
             let html = "";
             for (let i = 0; i < disk.length; i++) {
@@ -1734,7 +1707,6 @@
             $("disk").innerHTML = html;
         }
 
-        // Show each filename and its data blocks
         function paintContents() {
             let html = "";
             for (const n of names) {
@@ -1744,7 +1716,6 @@
             $("toc").innerHTML = html || "<li>(nothing written down)</li>";
         }
 
-        // Rebuild the file from its surviving blocks
         function textOf(file) {
             const chunk = Math.ceil(file.text.length / file.original.length);
             let result = "";
@@ -1756,7 +1727,6 @@
             return result;
         }
 
-        // Move the selected name into the bin
         function moveToBin() {
             const n = pickedOnDesk();
             if (!n) return;
@@ -1768,14 +1738,12 @@
             paintLab();
         }
         $("btnTrash").onclick = moveToBin;
-        // Allow files to be dropped into the bin
         $("bin").ondragover = e => e.preventDefault();
         $("bin").ondrop = e => {
             e.preventDefault();
             moveToBin();
         };
 
-        // Restore the names without changing the disk
         $("btnUndo").onclick = function () {
             for (const n of names) {
                 if (n.where === "bin") n.where = "desk";
@@ -1784,7 +1752,6 @@
             paintLab();
         };
 
-        // Add a hard link to the selected file
         $("btnLink").onclick = function () {
             const n = pickedOnDesk();
             if (!n) return;
@@ -1807,7 +1774,6 @@
             paintLab();
         };
 
-        // Open the selected file
         $("btnOpen").onclick = function () {
             const n = pickedOnDesk();
             if (!n) return;
@@ -1819,7 +1785,6 @@
             gain(5, "open", "you opened a file");
         };
 
-        // Remove every name in the bin
         $("btnEmpty").onclick = function () {
             const inBin = names.filter(n => n.where === "bin");
             if (!inBin.length) {
@@ -1860,9 +1825,7 @@
             paintLab();
         };
 
-        // Write a new file into available blocks
         $("btnSave").onclick = function () {
-            // Ghost blocks can be reused and overwritten
             const available = [];
             for (let i = 0; i < disk.length; i++) {
                 if (!disk[i] || !disk[i].live) available.push(i);
@@ -1903,8 +1866,6 @@
             paintLab();
         };
 
-        // Recover files whose names are gone
-        // Missing blocks leave gaps in recovered files
         $("btnRecover").onclick = function () {
             const recoverButton = $("btnRecover");
             recoverButton.classList.remove("fx-pulse");
@@ -1959,7 +1920,6 @@
         };
         $("btnReset").onclick = resetLab;
 
-        // TRIM lets the SSD clean blocks marked as unused
         $("btnTrim").onclick = function () {
             const ghosts = [];
             for (const block of disk) {
@@ -1985,11 +1945,9 @@
 
         // File carving ----------------------------------------------------------------
 
-        // Find the JPEG using its FF D8 and FF D9 markers
 
         const RAW_LEN = 96,
             PHOTO_AT = 29;
-        // Simulated raw disk data
         const raw = [];
         for (let i = 0; i < RAW_LEN; i++) {
             raw.push((i * 37 + 11) % 250);
@@ -2005,17 +1963,14 @@
 
         let carveStart = null,
             carveEnd = null;
-        // Convert each byte to two-digit hex
         const hex2 = v => v.toString(16).padStart(2, "0");
 
-        // Build the byte grid once
         let hexHtml = "";
         for (let i = 0; i < raw.length; i++) {
             hexHtml += `<button class="byte" data-i="${i}">${hex2(raw[i])}</button>`;
         }
         $("hex").innerHTML = hexHtml;
 
-        // Highlight the selected byte range
         function paintHex() {
             const end = carveEnd ?? carveStart;
             const bytes = $("hex").querySelectorAll(".byte");
@@ -2025,7 +1980,6 @@
             }
         }
 
-        // Record the JPEG start and end bytes
         $("hex").onclick = function (e) {
             const b = e.target.closest(".byte");
             if (!b) return;
@@ -2045,7 +1999,6 @@
             paintHex();
         };
 
-        // Check whether the selected range contains the JPEG
         $("btnCarve").onclick = function () {
             const msg = $("carveMsg");
             if (carveStart === null || carveEnd === null) {
@@ -2077,18 +2030,15 @@
 
         // Bit lab ----------------------------------------------------------------
 
-        // Each character is an 8-bit ASCII value
 
         const BIT_START = "hello world!";
         const BIT_GOAL = "HELLO WORLD!";
-        let codes; // ASCII values for the text
+        let codes;
         let flipCount;
         let bitBest = 0;
 
-        // Convert ASCII values back to characters
         const toChar = code => (code > 31 && code < 127 ? String.fromCharCode(code) : "\ufffd");
 
-        // Build one set of bit buttons per character
         function resetBits() {
             codes = [];
             for (const char of BIT_START) codes.push(char.charCodeAt(0));
@@ -2106,7 +2056,6 @@
             paintBits();
         }
 
-        // Update the bits and displayed text
         function paintBits() {
             const columns = $("bitLab").querySelectorAll(".bit-column");
             for (let i = 0; i < columns.length; i++) {
@@ -2116,7 +2065,6 @@
                 column.querySelector(".number").textContent = code;
                 const bitButtons = column.querySelectorAll(".bit");
                 for (const button of bitButtons) {
-                    // Move the selected bit into the last position
                     const on = (code >> Number(button.dataset.bit)) & 1;
                     button.textContent = on;
                     button.classList.toggle("on", on === 1);
@@ -2132,7 +2080,6 @@
             if (won) replayFx($("bitOut"), "fx-pop");
             $("bitWin").hidden = !won;
             if (won) {
-                // Save the best score
                 bitBest = bitBest ? Math.min(bitBest, flipCount) : flipCount;
                 $("bitWin").textContent =
                     "🎉 Fixed in " +
@@ -2143,7 +2090,6 @@
             }
         }
 
-        // Flip the selected bit
         $("bitLab").onclick = function (e) {
             const button = e.target.closest(".bit");
             if (!button) return;
@@ -2156,12 +2102,10 @@
             paintBits();
         };
 
-        // Reset the text to hello world!
         $("bitReset").onclick = resetBits;
 
         // Myth or fact? ----------------------------------------------------------------
 
-        // Each question includes its answer and explanation
         const QUIZ = [
             {
                 text: "Emptying the Cheese Bin instantly wipes the file's data.",
@@ -2219,10 +2163,8 @@
                 why: "Overwritten means replaced. Only untouched ghost blocks can be recovered."
             }
         ];
-        // Track the question and streaks
         const quiz = { index: 0, streak: 0, best: 0, correct: 0 };
 
-        // Show the question or the completion message
         function paintQuiz() {
             const finished = quiz.index >= QUIZ.length;
             $("qStreak").textContent = quiz.streak;
@@ -2260,7 +2202,6 @@
             $("qNext").hidden = false;
             paintHud();
         }
-        // Wire up the quiz buttons
         $("qFact").onclick = () => answerQuiz(true);
         $("qMyth").onclick = () => answerQuiz(false);
         $("qNext").onclick = function () {
@@ -2294,7 +2235,6 @@
          <g style="transform:translate(${x}px,${y + 11}px)"><path d="${mouth}"/></g></g>`;
         }
 
-        // Each scene draws SVG and returns its explanation
         const SCENES = [
             {
                 title: "Delete is not one event",
@@ -2388,7 +2328,6 @@
 
         // Interactive SVG scenes ----------------------------------------------------------------
 
-        // Update the existing SVG instead of rebuilding it
         function morphScene(oldNode, newNode) {
             for (const attr of newNode.attributes) {
                 if (oldNode.getAttribute(attr.name) !== attr.value) {
@@ -2404,7 +2343,6 @@
             }
         }
 
-        // Mount a scene with its controls and SVG
         function mountScene(scene, host, onProgress) {
             const panel = document.createElement("div");
             panel.className = "scene-panel fx-scroll";
@@ -2441,7 +2379,6 @@
 
             function draw() {
                 const [art, note] = scene.draw(readValues(), pick);
-                // Parse the SVG before updating the scene
                 const next = new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${art}</svg>`, "image/svg+xml").documentElement;
                 if (!svg.children.length) {
                     svg.innerHTML = art;
@@ -2483,7 +2420,6 @@
             draw();
         }
 
-        // Mount both scenes
         mountScene(SCENES[0], document.querySelector("#dial .card"), function (values, pick) {
             const stop = Math.round(values[0]);
             const ssd = pick === 1;
@@ -2498,7 +2434,6 @@
 
         // Visual effects ----------------------------------------------------------------
 
-        // Replay a CSS animation
         function replayFx(element, className) {
             if (!element) return;
             element.classList.remove(className);
@@ -2507,7 +2442,6 @@
             element.addEventListener("animationend", () => element.classList.remove(className), { once: true });
         }
 
-        // Scatter cheese particles around a badge
         function cheeseBurst(target) {
             if (!target) return;
             const box = target.getBoundingClientRect();
@@ -2528,7 +2462,6 @@
             }
         }
 
-        // Reveal cards as they enter the viewport
         const revealItems = document.querySelectorAll(".section .card, .scene-panel");
         const revealObserver = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
             entries.forEach(entry => {
