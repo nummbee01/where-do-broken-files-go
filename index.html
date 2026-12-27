@@ -99,6 +99,10 @@
             text-transform: uppercase;
         }
 
+        main > header > .small-title {
+            margin-top: 18px;
+        }
+
         .section {
             margin-top: 64px;
             padding-top: 34px;
@@ -2352,9 +2356,12 @@
                 let endLabels = "";
                 for (const end of ends) endLabels += `<span>${end}</span>`;
                 sliders += `
-                        <label>${name}<input class="scene-range" type="range" min="${min}" max="${max}" value="${value}" aria-label="${name}"></label>
-                        <div class="scene-ends">${endLabels}</div>
-                    `;
+                    <label>
+                        ${name}
+                        <input class="scene-range" type="range" min="${min}" max="${max}" value="${value}">
+                    </label>
+                    <div class="scene-ends">${endLabels}</div>
+                `;
             }
 
             let picks = "";
@@ -2363,7 +2370,15 @@
                 picks += `<button type="button" class="scene-pick ${i === 0 ? "on" : ""}" aria-pressed="${i === 0}">${name}</button>`;
             }
 
-            panel.innerHTML = `<h4>${scene.title}</h4><div class="scene-controls">${sliders}<div class="scene-picks">${picks}</div></div><svg viewBox="0 0 600 260" role="img" aria-label="${scene.title}"></svg><p class="scene-note" aria-live="polite"></p>`;
+            panel.innerHTML = `
+                <h4>${scene.title}</h4>
+                <div class="scene-controls">
+                    ${sliders}
+                    <div class="scene-picks">${picks}</div>
+                </div>
+                <svg viewBox="0 0 600 260" role="img" aria-label="${scene.title}"></svg>
+                <p class="scene-note" aria-live="polite"></p>
+            `;
             host.append(panel);
 
             const svg = panel.querySelector("svg");
